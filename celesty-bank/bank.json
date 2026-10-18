@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "title": "Celesty Bank",
+    "version": 1,
+    "updated": "2026-10-18",
+    "demo": true,
+    "note": "Example questions only. They show how the app works and are not taken from Celesty's PDFs. Replace this file with the real bank once her PDFs are available."
+  },
+  "sources": [
+    {
+      "id": "examples",
+      "title": "Example questions",
+      "short": "Examples",
+      "author": "Built-in examples, not from Celesty's PDFs",
+      "file": null,
+      "pages": null,
+      "demo": true,
+      "sections": [
+        {
+          "id": "assessment",
+          "title": "Assessment and ethics",
+          "pages": null,
+          "summary": [
+            { "text": "Reliability is consistency of measurement. Validity is whether a test measures what it claims to measure.", "page": null },
+            { "text": "Each type of reliability matches a source of error: time (test–retest), items (internal consistency), versions (alternate forms) and scorers (inter-rater).", "page": null },
+            { "text": "Construct validity rests on a pattern of evidence: convergent (correlates with measures of the same construct) and discriminant (does not correlate with unrelated constructs).", "page": null },
+            { "text": "Tarasoff (1974) set a duty to warn; the 1976 rehearing broadened it to a duty to protect. The law now varies by jurisdiction.", "page": null }
+          ]
+        },
+        {
+          "id": "therapy",
+          "title": "Therapy models",
+          "pages": null,
+          "summary": [
+            { "text": "Beck's cognitive triad: negative views of the self, the world and the future.", "page": null },
+            { "text": "Rogers' three therapist conditions: congruence, unconditional positive regard and empathic understanding. He listed six conditions in all (1957).", "page": null },
+            { "text": "Exposure and response prevention for OCD: face the feared cue and do not perform the compulsion.", "page": null },
+            { "text": "Classical conditioning is learning by association; operant conditioning is learning from consequences. Mowrer's two-factor theory links them in anxiety.", "page": null }
+          ]
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "ex-001",
+      "source": "examples",
+      "section": "assessment",
+      "type": "mcq",
+      "level": 2,
+      "page": null,
+      "stem": "A researcher gives the same anxiety inventory to the same 120 clients two weeks apart and correlates the two sets of scores. What is this correlation an estimate of?",
+      "options": [
+        "Test–retest reliability",
+        "Internal consistency",
+        "Concurrent validity",
+        "Inter-rater reliability"
+      ],
+      "correct": 0,
+      "why": [
+        "Correct. Giving the same test to the same people on two occasions and correlating the scores estimates stability over time, which is test–retest reliability.",
+        "Internal consistency is also a kind of reliability, but it comes from a single administration (for example Cronbach's alpha across items), not from two sessions.",
+        "Concurrent validity compares the test with a different criterion measured at the same time. Here the test is only compared with itself.",
+        "Inter-rater reliability is agreement between different scorers or observers. No second rater is involved here."
+      ],
+      "explanation": "Reliability means consistency. Which kind you estimate depends on the source of error you are checking: time (test–retest), items (internal consistency), versions (alternate forms) or scorers (inter-rater). The gap between sessions has to be long enough to limit memory effects but short enough that the trait itself should not have changed.",
+      "quote": null
+    },
+    {
+      "id": "ex-002",
+      "source": "examples",
+      "section": "assessment",
+      "type": "mcq",
+      "level": 3,
+      "page": null,
+      "stem": "A new depression scale correlates r = .78 with the BDI-II and r = .08 with a vocabulary test. Taken together, what do these two findings support?",
+      "options": [
+        "Convergent and discriminant validity",
+        "Predictive and incremental validity",
+        "Content and face validity",
+        "Alternate-forms reliability"
+      ],
+      "correct": 0,
+      "why": [
+        "Correct. A high correlation with a measure of the same construct (the BDI-II) is convergent evidence. A near-zero correlation with an unrelated construct (vocabulary) is discriminant evidence. Both are evidence of construct validity (Campbell & Fiske, 1959).",
+        "Predictive validity needs a criterion measured later, such as relapse. Incremental validity asks whether the scale adds prediction beyond existing measures. Neither is tested here.",
+        "Content validity is whether the items cover the whole domain, usually judged by experts. Face validity is whether the scale looks like it measures depression. Correlations show neither.",
+        "Alternate-forms reliability correlates two versions of the same test. The BDI-II is a different test, and the vocabulary test measures something else entirely."
+      ],
+      "explanation": "Construct validity is built from a pattern of evidence: the scale should correlate with what theory says it should (convergent) and not with what it should not (discriminant). Campbell and Fiske's multitrait–multimethod matrix set out this logic.",
+      "quote": null
+    },
+    {
+      "id": "ex-003",
+      "source": "examples",
+      "section": "assessment",
+      "type": "mcq",
+      "level": 2,
+      "page": null,
+      "stem": "In Tarasoff v. Regents of the University of California (1976), the California Supreme Court held that when a therapist determines, or should determine, that a patient poses a serious danger of violence to another person, the therapist must do what?",
+      "options": [
+        "Use reasonable care to protect the intended victim",
+        "Notify the police in every case, whatever else is done",
+        "Get the patient's written consent before taking action",
+        "End treatment and refer the patient to another clinician"
+      ],
+      "correct": 0,
+      "why": [
+        "Correct. The 1976 rehearing set a duty to protect: take reasonable steps, which may include warning the victim, notifying the police or anything else reasonably necessary. The court wrote that \"the protective privilege ends where the public peril begins.\"",
+        "Notifying the police is one way to meet the duty, but the court did not require it in every case. The duty can be met in several ways.",
+        "Waiting for consent would defeat the purpose. The ruling allows disclosure without consent when it is needed to protect the victim.",
+        "Ending treatment does nothing to protect the potential victim and may raise the risk. It does not meet the duty."
+      ],
+      "explanation": "The first Tarasoff ruling (1974) framed a duty to warn. The 1976 rehearing broadened it to a duty to protect. Laws now differ by jurisdiction: some require action and some only permit it, so check the rules where you practise.",
+      "quote": null
+    },
+    {
+      "id": "ex-004",
+      "source": "examples",
+      "section": "therapy",
+      "type": "mcq",
+      "level": 1,
+      "page": null,
+      "stem": "In Beck's cognitive model of depression, the \"cognitive triad\" is a negative view of which three things?",
+      "options": [
+        "The self, the world and the future",
+        "Thoughts, feelings and behaviours",
+        "The past, the present and the future",
+        "The self, other people and the therapist"
+      ],
+      "correct": 0,
+      "why": [
+        "Correct. Beck described depressed people as seeing themselves as defective, their world and experiences as defeating, and the future as hopeless.",
+        "Thoughts, feelings and behaviours are the three parts of the general CBT model of how problems are maintained. That is a different idea from the content of depressive thinking.",
+        "A negative view of the future is part of the triad, but the triad is not about time periods, and the past is not one of its parts.",
+        "The self is one part, but the other two are the world and the future. Beliefs about other people and the therapist matter in therapy but are not the triad."
+      ],
+      "explanation": "The triad describes what depressive thinking is about. Beck linked it to schemas (stable core beliefs formed early in life) and to systematic processing errors (cognitive distortions) that keep the negative view going.",
+      "quote": null
+    },
+    {
+      "id": "ex-005",
+      "source": "examples",
+      "section": "therapy",
+      "type": "mcq",
+      "level": 2,
+      "page": null,
+      "stem": "Which of these was NOT one of the conditions Carl Rogers (1957) described as necessary and sufficient for therapeutic personality change?",
+      "options": [
+        "The therapist is congruent in the relationship",
+        "The therapist feels unconditional positive regard",
+        "The therapist feels empathic understanding",
+        "The therapist interprets the client's defences"
+      ],
+      "correct": 3,
+      "why": [
+        "Congruence, or genuineness, was one of Rogers' six conditions: the therapist is integrated and authentic in the relationship.",
+        "Unconditional positive regard, warm acceptance of the client without conditions of worth, was one of the six conditions.",
+        "Empathic understanding of the client's internal frame of reference was one of the six conditions. Rogers added that the client must perceive it, at least to a minimal degree.",
+        "Correct. Interpreting defences is a psychodynamic technique. Rogers deliberately left out interpretation, diagnosis and technical expertise, arguing that the relationship conditions were sufficient."
+      ],
+      "explanation": "Rogers' six conditions: two people are in psychological contact; the client is incongruent (vulnerable or anxious); the therapist is congruent; the therapist feels unconditional positive regard; the therapist feels empathic understanding; and the client perceives the empathy and regard at least to a minimal degree. The three therapist conditions are often called the core conditions.",
+      "quote": null
+    },
+    {
+      "id": "ex-006",
+      "source": "examples",
+      "section": "therapy",
+      "type": "mcq",
+      "level": 3,
+      "page": null,
+      "stem": "A client with contamination fears washes her hands 40 times a day. In exposure and response prevention, what does the therapist mainly ask her to do?",
+      "options": [
+        "Touch feared objects and hold off washing",
+        "Wash in a set ritual to contain the urge",
+        "Relax deeply before touching feared objects",
+        "Argue with the obsession until it fades"
+      ],
+      "correct": 0,
+      "why": [
+        "Correct. She faces the feared cue (exposure) and does not perform the compulsion (response prevention). Anxiety falls without the ritual, and she learns that the feared outcome does not happen.",
+        "A contained ritual is still a ritual. Any compulsion brings short-term relief, and that relief negatively reinforces the washing.",
+        "Relaxation training is often used as the control condition in OCD trials. ERP works by letting the person experience and tolerate anxiety, not by damping it down first.",
+        "Cognitive work on obsessional beliefs can help, but arguing with or neutralising the thought is itself a mental compulsion. It is not the core of ERP."
+      ],
+      "explanation": "ERP is a first-line psychological treatment for OCD. It breaks the maintenance cycle of obsession, anxiety, compulsion and relief, in which the relief reinforces the compulsion. Exposures are usually graded using a hierarchy.",
+      "quote": null
+    },
+    {
+      "id": "ex-007",
+      "source": "examples",
+      "section": "therapy",
+      "type": "written",
+      "level": 2,
+      "page": null,
+      "stem": "Explain the difference between classical and operant conditioning. Give one clinical example of each.",
+      "modelAnswer": "Classical conditioning (Pavlov) is learning by association. A neutral stimulus is paired with an unconditioned stimulus that naturally triggers a response, until the neutral stimulus alone triggers a similar, conditioned response. The response is elicited and largely involuntary.\n\nOperant conditioning (Thorndike, Skinner) is learning from consequences. Behaviour followed by reinforcement becomes more likely; behaviour followed by punishment becomes less likely. The behaviour is emitted by the person rather than triggered by a prior stimulus.\n\nClassical example: after a panic attack on a bus, the bus itself comes to trigger anxiety. Exposure therapy works partly by extinguishing this association.\n\nOperant example: avoiding the bus brings immediate relief, which negatively reinforces the avoidance and keeps the fear going. Contingency management for substance use, where negative drug tests earn vouchers, is an operant treatment.\n\nMowrer's two-factor theory joins the two: fear is acquired through classical conditioning and maintained through operant avoidance.",
+      "keyPoints": [
+        "Classical conditioning is learning by association between a neutral stimulus and an unconditioned stimulus",
+        "Classical responses are elicited and largely involuntary",
+        "Operant conditioning is learning from consequences through reinforcement and punishment",
+        "Operant behaviour is emitted and voluntary",
+        "A clinical example of classical conditioning, such as a phobia or conditioned anxiety",
+        "A clinical example of operant conditioning, such as avoidance kept up by negative reinforcement, or contingency management",
+        "Mowrer's two-factor theory links the two"
+      ],
+      "explanation": "Examiners usually look for the mechanism (association versus consequences), the type of response (elicited versus emitted) and a correct clinical example of each. Linking them through two-factor theory shows you can integrate the ideas.",
+      "quote": null
+    },
+    {
+      "id": "ex-008",
+      "source": "examples",
+      "section": "therapy",
+      "type": "written",
+      "level": 3,
+      "page": null,
+      "stem": "A client says, \"I always mess everything up.\" Describe, step by step, how a CBT therapist would work with this thought in session.",
+      "modelAnswer": "1. Identify it as an automatic thought and get the context: what happened just before, and what emotion came with it.\n2. Rate how strongly the client believes it (0–100%) and how intense the emotion is.\n3. Name the thinking pattern together: overgeneralisation (\"always\", \"everything\"), all-or-nothing thinking and labelling.\n4. Use Socratic questioning (guided discovery) rather than arguing: what is the evidence for and against? Are there times you did not mess up? What would you say to a friend who said this?\n5. Build a more balanced alternative thought together, for example: \"I made a mistake on this report, and I have done many tasks well.\"\n6. Re-rate belief in the original thought and the emotion to show the shift.\n7. Set homework, such as a thought record or a behavioural experiment to test the prediction.\n8. Over time, look for the core belief underneath (for example, \"I am incompetent\"), using techniques such as the downward arrow.",
+      "keyPoints": [
+        "Identify it as an automatic thought in a specific situation",
+        "Rate belief in the thought and the strength of the emotion",
+        "Name the distortion, such as overgeneralisation or all-or-nothing thinking",
+        "Use Socratic questioning to examine evidence for and against",
+        "Develop a balanced alternative thought collaboratively",
+        "Re-rate belief and emotion afterwards",
+        "Set homework such as a thought record or behavioural experiment",
+        "Link the thought to an underlying core belief over time"
+      ],
+      "explanation": "A strong answer shows the collaborative, Socratic stance of CBT. The therapist helps the client test the thought rather than telling them it is wrong, and moves from the specific situation towards the core belief over the course of therapy.",
+      "quote": null
+    }
+  ]
+}
