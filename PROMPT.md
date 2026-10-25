@@ -28,7 +28,7 @@ CONTENT
 Load all content from praxis-bank.json (attached, or fetch
 https://raw.githubusercontent.com/chuckhachem/Praxis/main/data/praxis-bank.json).
 Do not invent, rewrite or drop any questions. Embed the JSON inline in the HTML so the app works offline.
-The JSON has six banks: core, binding, clinic, extra, niche, interview.
+The JSON has six banks: core, binding, clinic, extra, niche, interview, plus interviewPlaybook (used by the Interview screen).
 - Areas = core.taxonomy.areas + extraAreas.clinic + extraAreas.interview + extraAreas.niche (10 areas, each with id, label, short title t, color).
 - Domains = core.taxonomy.domains, plus binding.domains (area "pharm"), clinic.domains (area "clinic"),
   interview.domains (area "interview"), niche.domains (area "niche"). 93 domains total.
