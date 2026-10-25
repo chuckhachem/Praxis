@@ -15,7 +15,7 @@ Links (these work once the files are on the `main` branch):
 - Content: https://raw.githubusercontent.com/chuckhachem/Praxis/main/data/praxis-bank.json
 - Prompt (this file): https://raw.githubusercontent.com/chuckhachem/Praxis/main/PROMPT.md
 
-> Why the data file matters: Praxis holds 2,375 hand-written questions, 1,700+ memory hooks, 400+ diagrams, a 100+ drug receptor atlas and 6 interview simulations. An AI can rebuild the **app** from the prompt, but it can't make up the same **content**. Without the data file you'd get a lookalike with different questions.
+> Why the data file matters: Praxis holds 2,425 hand-written questions, a 71-move interview playbook, 1,700+ memory hooks, 400+ diagrams, a 100+ drug receptor atlas and 6 interview simulations. An AI can rebuild the **app** from the prompt, but it can't make up the same **content**. Without the data file you'd get a lookalike with different questions.
 
 ---
 
@@ -31,7 +31,7 @@ Do not invent, rewrite or drop any questions. Embed the JSON inline in the HTML 
 The JSON has six banks: core, binding, clinic, extra, niche, interview.
 - Areas = core.taxonomy.areas + extraAreas.clinic + extraAreas.interview + extraAreas.niche (10 areas, each with id, label, short title t, color).
 - Domains = core.taxonomy.domains, plus binding.domains (area "pharm"), clinic.domains (area "clinic"),
-  interview.domains (area "interview"), niche.domains (area "niche"). 91 domains total.
+  interview.domains (area "interview"), niche.domains (area "niche"). 93 domains total.
 - Questions = concatenation of all six banks' questions. Validate each: domain must exist; an mcq needs ≥2 options and a
   valid correctIndex; a written item needs modelAnswer. Drop exact duplicates (same concept + question text), give each a uid,
   and console.warn any problems.
@@ -91,7 +91,18 @@ SCREENS
   "Costly move" (0), the patient's reply in italic Fraunces, why it scored that way, and the strongest move. At the end,
   a debrief with a score summary ("Close to a senior clinician's reading of the room." / "Sound instincts, with a few
   costly moments." / etc.), plus "Run it again". Store the best score per room.
-- Interview: the Master Interviewing domains as a section hub.
+- Interview: a row of pill tabs, Playbook / See it / Golden lines / Myths / Drill (remember the last tab in localStorage
+  "praxis.ivx.tab"). Content comes from interviewPlaybook in the JSON.
+  Playbook: a hero card ("The Interview Playbook", counts of phases, moves, signs, golden lines, and a bar of moves practised),
+  then numbered phase cards (title, goal, practised/total). Tapping a phase shows its moves as collapsible cards: header = name
+  + "When: ...". Expanded: "Say" lines in Fraunces with a left accent border, "Watch for", "Why it works", an "Avoid" box
+  tinted red, the source in mono, and a "Mark as practised" toggle (saved in localStorage "praxis.ivx.done").
+  Bottom: "Next: <phase>" button, or on the last phase a "Drill: what do you say next?" button (drills domain ivx_moments).
+  See it: filter chips by category, then cards with title + category tag, "You see", "It may mean", "Do / say", source;
+  ends with "Drill: seeing what others miss" (domain ivx_seeing).
+  Golden lines: cards with the question in Fraunces quotes, a "when" tag, what it opens, and the source.
+  Myths: cards with the myth struck through, then the evidence and source.
+  Drill: the Master Interviewing domains as a section hub. Interview accent color #6FB7F0.
 - Atlas: segmented control Overview / Missed (count) / Browse / Receptors.
   Overview: Mastery %, Accuracy %, Answered tiles; mastery by area; mastery by domain; activity.
   Missed: concepts in the SRS list ("Review my misses"). Browse: search the whole bank and open any item.
