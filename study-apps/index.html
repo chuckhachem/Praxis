@@ -87,6 +87,12 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
       <span class="status"></span>
       <span class="tag">formerly PsychRx</span>
     </a>
+    <a class="card" href="cognitive-distortions-trainer/index.html" data-app="cognitive-distortions-trainer">
+      <h2>Cognitive Distortions Trainer</h2>
+      <p>CBT practice: name the distortion in 48 real-life automatic thoughts, tell look-alikes apart (mind reading vs fortune telling, labeling vs overgeneralization), pick the most balanced reframe, and keep your own thought records.</p>
+      <span class="status"></span>
+      <span class="tag">new</span>
+    </a>
     <a class="card" href="lu-m1-clinical-psychology/index.html" data-app="lu-m1-clinical-psychology">
       <h2>LU M1 Clinical Psychology</h2>
       <p>The Lebanese University M1 courses on your semester timetable: cognitive tests, interviews, special cases, tools &amp; strategies, research methods, SPSS and the clinical internship, as MCQ practice with concept ladders.</p>
@@ -189,6 +195,15 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
           var due = c.filter(function (x) { return x.due <= t; }).length;
           var mastered = c.filter(function (x) { return x.box >= 4; }).length;
           return mastered + ' mastered' + (due ? ' · ' + due + ' due for review' : '');
+        }
+      }
+      if (app === 'cognitive-distortions-trainer') {
+        var dt = read('distortions-trainer-v1');
+        if (dt && dt.cards) {
+          var dc = Object.values(dt.cards).filter(function (x) { return x.seen; }), now = Date.now();
+          var ddue = dc.filter(function (x) { return x.due <= now; }).length;
+          var dm = dc.filter(function (x) { return x.box >= 4; }).length;
+          if (dc.length) return dm + ' of 48 mastered' + (ddue ? ' · ' + ddue + ' due for review' : '');
         }
       }
     } catch (e) {}
