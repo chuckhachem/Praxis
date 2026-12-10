@@ -87,6 +87,12 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
       <span class="status"></span>
       <span class="tag">formerly PsychRx</span>
     </a>
+    <a class="card" href="dsm5-diagnosis-trainer/index.html" data-app="dsm5-diagnosis-trainer">
+      <h2>DSM-5 Diagnosis Trainer</h2>
+      <p>Differential diagnosis practice: 45 clinical vignettes across every major DSM-5-TR chapter, each paired with its closest look-alike, plus a drill on the durations and cut-offs that decide diagnoses and a searchable rules reference.</p>
+      <span class="status"></span>
+      <span class="tag">new</span>
+    </a>
     <a class="card" href="cognitive-distortions-trainer/index.html" data-app="cognitive-distortions-trainer">
       <h2>Cognitive Distortions Trainer</h2>
       <p>CBT practice: name the distortion in 48 real-life automatic thoughts, tell look-alikes apart (mind reading vs fortune telling, labeling vs overgeneralization), pick the most balanced reframe, and keep your own thought records.</p>
@@ -195,6 +201,15 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
           var due = c.filter(function (x) { return x.due <= t; }).length;
           var mastered = c.filter(function (x) { return x.box >= 4; }).length;
           return mastered + ' mastered' + (due ? ' · ' + due + ' due for review' : '');
+        }
+      }
+      if (app === 'dsm5-diagnosis-trainer') {
+        var ds = read('dsm5-trainer-v1');
+        if (ds && ds.cards) {
+          var dsc = Object.values(ds.cards).filter(function (x) { return x.seen; }), dnow = Date.now();
+          var dsdue = dsc.filter(function (x) { return x.due <= dnow; }).length;
+          var dsm = dsc.filter(function (x) { return x.box >= 4; }).length;
+          if (dsc.length) return dsm + ' mastered' + (dsdue ? ' · ' + dsdue + ' due for review' : '');
         }
       }
       if (app === 'cognitive-distortions-trainer') {

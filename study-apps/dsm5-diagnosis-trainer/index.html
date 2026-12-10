@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DSM-5 Diagnosis Trainer</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#16181d;--muted:#5d6370;--line:#e2e0d8;--accent:#1f6f78;--accent-soft:rgba(31,111,120,.1);--good:#1e7a46;--good-soft:rgba(30,122,70,.1);--bad:#b03a2e;--bad-soft:rgba(176,58,46,.09);--warn:#9a5b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1015;--card:#171a21;--ink:#eceef3;--muted:#9aa1b0;--line:#272b35;--accent:#5cc3cc;--accent-soft:rgba(92,195,204,.12);--good:#5fd08f;--good-soft:rgba(95,208,143,.12);--bad:#ff8a7a;--bad-soft:rgba(255,138,122,.1);--warn:#ecb05a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+h1{font:600 26px/1.2 Georgia,"Times New Roman",serif;margin:0;flex:1}
+h2{font:600 20px/1.3 Georgia,"Times New Roman",serif;margin:0 0 6px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+nav button{text-align:center;padding:9px 4px;font-size:14px}
+nav button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{cursor:default}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);text-align:center}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.case{font:400 18px/1.55 Georgia,"Times New Roman",serif;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%}
+.opt kbd{flex:none;font:600 12px/1 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:4px 6px;color:var(--muted)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.conf{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.conf button{flex:1;text-align:center;min-width:90px}
+.conf button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.fb{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:14px 0}
+.fb.good{border-color:var(--good)}
+.fb.bad{border-color:var(--bad)}
+.fb p{margin:4px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:600;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:13px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding:9px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0}
+.chap{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:18px 0 4px}
+.chap:first-of-type{margin-top:4px}
+input[type=search]{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+footer{margin-top:28px;font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body>
+<main>
+<header>
+  <h1>DSM-5 Diagnosis Trainer</h1>
+  <a href="../index.html">← All apps</a>
+</header>
+
+<nav role="tablist">
+  <button role="tab" data-tab="practice" aria-selected="true">Practice</button>
+  <button role="tab" data-tab="numbers" aria-selected="false">Numbers</button>
+  <button role="tab" data-tab="reference" aria-selected="false">Reference</button>
+  <button role="tab" data-tab="progress" aria-selected="false">Progress</button>
+</nav>
+
+<section id="tab-practice"></section>
+<section id="tab-numbers" hidden></section>
+<section id="tab-reference" hidden></section>
+<section id="tab-progress" hidden></section>
+
+<footer>
+  Summaries are paraphrased for study from DSM-5-TR (American Psychiatric Association, 2022). They are not the official criteria text, so check the manual for exact wording. The cases are invented teaching vignettes.
+</footer>
+</main>
+
+<script>
+(function () {
+'use strict';
+
+// ---------- Diagnoses: [chapter, name, key rule (paraphrased)] ----------
+var DX = {
+  mdd:   ['Depressive', 'Major depressive disorder', 'At least 5 of 9 symptoms nearly every day for at least 2 weeks, one of them depressed mood or loss of interest or pleasure. Causes distress or impairment. Never a manic or hypomanic episode.'],
+  pdd:   ['Depressive', 'Persistent depressive disorder (dysthymia)', 'Depressed mood on most days for at least 2 years (1 year in children and adolescents), with at least 2 other symptoms, and never symptom-free for more than 2 months at a time.'],
+  pmdd:  ['Depressive', 'Premenstrual dysphoric disorder', 'In most cycles over the past year, at least 5 symptoms (with marked mood lability, irritability, low mood or anxiety) in the final week before menses, improving within a few days of onset and minimal in the week after. Confirm with daily ratings over at least 2 cycles.'],
+  dmdd:  ['Depressive', 'Disruptive mood dysregulation disorder', 'Severe temper outbursts about 3 or more times a week, with persistently irritable or angry mood between them, for at least 12 months in at least 2 settings. First diagnosed between ages 6 and 18, onset before 10.'],
+  bp1:   ['Bipolar', 'Bipolar I disorder', 'At least one manic episode: abnormally elevated or irritable mood with increased energy and at least 3 symptoms (4 if mood is only irritable), lasting at least 1 week or any duration if hospitalization is needed, with marked impairment or psychosis. A depressive episode is not required.'],
+  bp2:   ['Bipolar', 'Bipolar II disorder', 'At least one hypomanic episode (at least 4 consecutive days, an observable change, no marked impairment, hospitalization or psychosis) and at least one major depressive episode. Never a full manic episode.'],
+  cyclo: ['Bipolar', 'Cyclothymic disorder', 'For at least 2 years (1 in youth), many periods of hypomanic and depressive symptoms that never meet criteria for a hypomanic, manic or major depressive episode, present at least half the time and never absent for more than 2 months.'],
+  scz:   ['Psychotic', 'Schizophrenia', 'At least 2 of: delusions, hallucinations, disorganized speech, grossly disorganized or catatonic behaviour, negative symptoms (one must be one of the first three), for at least 1 month, with continuous signs for at least 6 months and a decline in functioning.'],
+  scf:   ['Psychotic', 'Schizophreniform disorder', 'Same symptom criteria as schizophrenia, but the episode lasts at least 1 month and less than 6 months. Decline in functioning is not required.'],
+  brief: ['Psychotic', 'Brief psychotic disorder', 'At least one of delusions, hallucinations or disorganized speech (or grossly disorganized or catatonic behaviour), lasting at least 1 day but less than 1 month, with full return to previous functioning. Specify if with a marked stressor.'],
+  delus: ['Psychotic', 'Delusional disorder', 'One or more delusions for at least 1 month. Schizophrenia criterion A has never been met; apart from the delusion\'s effects, functioning is not markedly impaired and behaviour is not obviously odd.'],
+  sza:   ['Psychotic', 'Schizoaffective disorder', 'A major mood episode at the same time as schizophrenia symptoms, plus delusions or hallucinations for at least 2 weeks without a mood episode. Mood episodes are present for most of the total illness.'],
+  gad:   ['Anxiety', 'Generalized anxiety disorder', 'Excessive, hard-to-control worry about several events or activities on more days than not for at least 6 months, with at least 3 of 6 symptoms (1 in children): restlessness, fatigue, poor concentration, irritability, muscle tension, sleep disturbance.'],
+  panic: ['Anxiety', 'Panic disorder', 'Recurrent unexpected panic attacks, with at least 1 month of persistent worry about more attacks or a maladaptive change in behaviour. Not due to a substance or medical condition.'],
+  agora: ['Anxiety', 'Agoraphobia', 'Fear or avoidance of at least 2 of 5 situations (public transport, open spaces, enclosed places, queues or crowds, being outside the home alone) because escape might be hard or help unavailable. Typically at least 6 months.'],
+  social:['Anxiety', 'Social anxiety disorder', 'Marked fear of social situations where one may be scrutinized, fearing negative evaluation (being humiliated or rejected). The situations are avoided or endured with intense fear, typically for at least 6 months.'],
+  phobia:['Anxiety', 'Specific phobia', 'Marked, out-of-proportion fear of a specific object or situation that almost always provokes immediate fear and is avoided, typically for at least 6 months. Blood-injection-injury type often causes fainting.'],
+  sep:   ['Anxiety', 'Separation anxiety disorder', 'Developmentally inappropriate fear about separation from attachment figures, with at least 3 of 8 symptoms, lasting at least 4 weeks in children and adolescents (typically 6 months or more in adults).'],
+  ocd:   ['Obsessive-compulsive', 'Obsessive-compulsive disorder', 'Obsessions and/or compulsions that are time-consuming (more than 1 hour a day) or cause distress or impairment. Specify insight: good or fair, poor, or absent (delusional beliefs).'],
+  bdd:   ['Obsessive-compulsive', 'Body dysmorphic disorder', 'Preoccupation with perceived defects in appearance that others can\'t see or find slight, with repetitive behaviours (mirror checking, grooming, reassurance seeking) or mental acts such as comparing.'],
+  hoard: ['Obsessive-compulsive', 'Hoarding disorder', 'Persistent difficulty discarding possessions regardless of their value, because of a perceived need to save them, leading to clutter that compromises the use of living areas.'],
+  ptsd:  ['Trauma', 'Posttraumatic stress disorder', 'After exposure to actual or threatened death, serious injury or sexual violence: intrusions, avoidance, negative changes in thinking and mood, and changes in arousal, lasting more than 1 month.'],
+  acute: ['Trauma', 'Acute stress disorder', 'At least 9 of 14 symptoms (intrusion, negative mood, dissociation, avoidance, arousal) lasting 3 days to 1 month after a traumatic event.'],
+  adjust:['Trauma', 'Adjustment disorder', 'Emotional or behavioural symptoms within 3 months of a stressor, out of proportion or impairing, not meeting criteria for another disorder, and ending within 6 months after the stressor or its consequences end.'],
+  pgd:   ['Trauma', 'Prolonged grief disorder', 'At least 12 months after a death (6 months in children): intense yearning for or preoccupation with the person nearly every day, plus at least 3 of 8 symptoms such as identity disruption, disbelief, avoidance of reminders, intense pain or emotional numbness. Exceeds cultural norms.'],
+  ssd:   ['Somatic', 'Somatic symptom disorder', 'One or more distressing somatic symptoms with excessive thoughts, feelings or behaviours about them, usually for more than 6 months. The symptoms may or may not have a medical explanation.'],
+  iad:   ['Somatic', 'Illness anxiety disorder', 'Preoccupation with having or getting a serious illness for at least 6 months, with somatic symptoms absent or only mild, high health anxiety, and excessive checking or avoidance of care.'],
+  fnd:   ['Somatic', 'Functional neurological symptom disorder (conversion)', 'Symptoms of altered motor or sensory function, with clinical findings showing they are incompatible with recognized neurological disease. A psychological stressor is not required for the diagnosis.'],
+  an:    ['Eating', 'Anorexia nervosa', 'Restriction of intake leading to significantly low body weight, intense fear of gaining weight or behaviour that prevents gain, and disturbed experience of body weight or shape. Amenorrhea is no longer required.'],
+  bn:    ['Eating', 'Bulimia nervosa', 'Recurrent binge eating and inappropriate compensatory behaviours (vomiting, laxatives, fasting, excessive exercise), both at least once a week for 3 months, with self-worth unduly based on shape and weight. Not only during anorexia.'],
+  bed:   ['Eating', 'Binge-eating disorder', 'Recurrent binges at least once a week for 3 months, with at least 3 associated features (eating fast, until uncomfortably full, when not hungry, alone from embarrassment, disgust or guilt after), marked distress and no regular compensatory behaviour.'],
+  adhd:  ['Neurodevelopmental', 'Attention-deficit/hyperactivity disorder', 'At least 6 symptoms of inattention and/or hyperactivity-impulsivity (5 from age 17) for at least 6 months, several present before age 12 and in at least 2 settings, interfering with functioning.'],
+  autism:['Neurodevelopmental', 'Autism spectrum disorder', 'Persistent deficits in all 3 areas of social communication and interaction, plus at least 2 of 4 restricted, repetitive patterns of behaviour, interests or activities, present from the early developmental period.'],
+  tic:   ['Neurodevelopmental', 'Tourette\'s disorder', 'Multiple motor tics and at least one vocal tic at some time (not necessarily together), persisting more than 1 year since the first tic, with onset before age 18.'],
+  odd:   ['Disruptive', 'Oppositional defiant disorder', 'A pattern of angry or irritable mood, argumentative or defiant behaviour, or vindictiveness, with at least 4 symptoms for at least 6 months, shown with at least one person who is not a sibling.'],
+  delirium:['Neurocognitive', 'Delirium', 'A disturbance in attention and awareness that develops over hours to days, fluctuates during the day, comes with another cognitive change, and is caused by a medical condition, substance or medication.'],
+  ncd:   ['Neurocognitive', 'Major neurocognitive disorder', 'Significant decline in one or more cognitive domains that interferes with independence in everyday activities, not occurring only during delirium. Mild NCD if independence is preserved.'],
+  aud1:  ['Substance', 'Alcohol use disorder, mild', '2–3 of 11 criteria within 12 months.'],
+  aud2:  ['Substance', 'Alcohol use disorder, moderate', '4–5 of 11 criteria within 12 months.'],
+  aud3:  ['Substance', 'Alcohol use disorder, severe', '6 or more of 11 criteria within 12 months.'],
+  bpd:   ['Personality', 'Borderline personality disorder', 'A pervasive pattern of unstable relationships, self-image and affect, with marked impulsivity, from early adulthood: at least 5 of 9 criteria (e.g. fear of abandonment, self-harm, emptiness, affective instability lasting hours, intense anger).'],
+  aspd:  ['Personality', 'Antisocial personality disorder', 'A pervasive disregard for and violation of others\' rights since age 15, with at least 3 of 7 criteria. The person is at least 18, with evidence of conduct disorder before age 15.'],
+  avpd:  ['Personality', 'Avoidant personality disorder', 'A pervasive pattern of social inhibition, feelings of inadequacy and hypersensitivity to negative evaluation, from early adulthood, with at least 4 of 7 criteria.'],
+  npd:   ['Personality', 'Narcissistic personality disorder', 'A pervasive pattern of grandiosity, need for admiration and lack of empathy, from early adulthood, with at least 5 of 9 criteria.'],
+  did:   ['Dissociative', 'Dissociative identity disorder', 'Two or more distinct personality states, with discontinuity in sense of self and agency, and recurrent gaps in memory for everyday events, personal information or trauma. Not part of an accepted cultural or religious practice.'],
+  dpdr:  ['Dissociative', 'Depersonalization/derealization disorder', 'Persistent or recurrent experiences of detachment from oneself and/or unreality of surroundings, with reality testing intact.'],
+  insomnia:['Sleep-wake', 'Insomnia disorder', 'Dissatisfaction with sleep quantity or quality (trouble falling asleep, staying asleep or early waking) at least 3 nights a week for at least 3 months, despite enough opportunity to sleep, causing daytime distress or impairment.']
+};
+var DX_IDS = Object.keys(DX);
+function nm(id) { return DX[id][1]; }
+
+// ---------- Cases: [answer, main look-alike, vignette, why] ----------
+var RAW = [
+['mdd','adjust','Rana, 34, has felt low nearly every day for 3 weeks since losing her job. She has lost interest in seeing friends, sleeps 4 hours a night, has lost 4 kg without trying, feels worthless and can\'t concentrate. She has never had a period of elevated mood.','She has at least 5 symptoms (low mood, loss of interest, insomnia, weight loss, worthlessness, poor concentration) for over 2 weeks. A stressor doesn\'t change that: adjustment disorder is only used when another disorder\'s criteria are not met.'],
+['pdd','mdd','Karim, 41, says he has "always been a gloomy person". For at least the last 3 years he has felt down most days, with low energy and poor self-esteem, though he keeps working. He has never felt well for more than a few weeks at a time.','Depressed mood most days for 2+ years with 2 other symptoms and no symptom-free stretch longer than 2 months. He doesn\'t reach the 5 symptoms of a major depressive episode, but PDD can also include them if they persist.'],
+['pmdd','mdd','Lina, 27, has had marked irritability, sudden mood swings and feeling overwhelmed in the week before her period, in most cycles over the past year. The symptoms ease within a few days of her period starting, and she feels well in the week after.','The timing is the key: symptoms are tied to the premenstrual week and nearly disappear after menses. Depression would not follow the cycle. Daily symptom ratings over 2 cycles confirm it.'],
+['dmdd','odd','Sami, 9, has had severe temper outbursts three or four times a week, at home and at school, for over a year. Between outbursts he is irritable or angry most of the day, nearly every day. He has never had a distinct period of elevated mood.','Frequent severe outbursts plus persistently irritable mood between them, for over 12 months in 2 settings, onset before 10. In ODD the mood between outbursts isn\'t persistently irritable. If DMDD criteria are met, ODD is not diagnosed as well.'],
+['odd','dmdd','Maya, 8, has for the past 8 months often lost her temper, argued with adults, refused to follow rules and deliberately annoyed her brother and her teacher. Between these episodes her mood is generally fine, and the outbursts are not severe.','At least 4 angry, defiant or vindictive behaviours for 6+ months, shown with someone other than a sibling (her teacher). Her mood between episodes is normal and the outbursts aren\'t severe, so DMDD doesn\'t fit.'],
+['bp1','bp2','Elie, 23, hasn\'t slept more than 2 hours a night for 9 days but feels full of energy. He talks rapidly, has spent his savings on a business plan and believes he will become a world leader. His family brought him to the emergency department.','A manic episode: elevated mood with decreased need for sleep, pressured speech, risky spending and grandiose (here delusional) beliefs for over a week, with marked impairment. One manic episode is enough for bipolar I; a depressive episode is not needed.'],
+['bp2','bp1','Nour, 29, has had two episodes of major depression. Her partner describes a 5-day period last spring when she slept 4 hours a night, was unusually cheerful and productive and talked more than usual. She kept working well and was never hospitalized.','At least 4 days of an observable mood change without marked impairment, hospitalization or psychosis is hypomania, not mania. Hypomania plus major depression, and never mania, is bipolar II.'],
+['cyclo','bp2','Tarek, 32, has had mood ups and downs for 3 years: weeks of feeling energetic and sociable alternating with weeks of feeling low and sluggish. None of the highs or lows has met criteria for a hypomanic or depressive episode, and he has rarely been well for more than a month.','Two years or more of subthreshold highs and lows, present most of the time. Bipolar II needs a full hypomanic episode and a full major depressive episode.'],
+['scz','scf','Ahmad, 24, has believed for 8 months that his neighbours are broadcasting his thoughts. He hears voices commenting on his actions, has stopped attending university and neglects his hygiene. There have been no prominent mood episodes.','Delusions and hallucinations, continuous illness for over 6 months, and a clear decline in functioning. Under 6 months it would be schizophreniform disorder.'],
+['scf','brief','Yara, 20, developed persecutory delusions, voices and disorganized speech 10 weeks ago. Before that she was doing well at university. With treatment her symptoms are improving.','Schizophrenia-type symptoms lasting between 1 and 6 months. Brief psychotic disorder lasts less than 1 month; schizophrenia needs 6 months.'],
+['brief','scf','Hadi, 35, became suddenly convinced he was being poisoned and heard threatening voices two days after his house burned down. Within 12 days he was fully back to his usual self.','Psychotic symptoms lasting at least 1 day but under 1 month, with full recovery. Specify "with marked stressor" here.'],
+['delus','scz','Mira, 50, has believed for a year that her husband is having an affair, citing the colour of a car parked outside as proof. She has no hallucinations, keeps working as an accountant and otherwise behaves normally.','A delusion (jealous type) for over a month, without the other psychotic symptoms of schizophrenia, and with functioning largely preserved.'],
+['sza','scz','Fadi, 30, has had voices and persecutory delusions for 2 years. Major depressive episodes have been present for most of that time, but there have also been stretches of over a month with delusions and voices and a normal mood.','Psychosis with major mood episodes for most of the illness, plus at least 2 weeks of psychosis without a mood episode. In schizophrenia, mood episodes are brief compared with the whole illness. If psychosis happened only during mood episodes, it would be a mood disorder with psychotic features.'],
+['gad','ocd','Rita, 38, has worried most days for the past year about her children\'s safety, money and her job, even when things are going well. She finds the worry hard to control and has muscle tension, poor sleep and irritability.','Excessive, hard-to-control worry about several everyday areas for 6+ months, with 3 or more physical or mental symptoms. Unlike obsessions, the worries are about real-life concerns and aren\'t neutralized by compulsions.'],
+['panic','agora','Jad, 26, has had four sudden attacks of pounding heart, chest tightness, trembling and fear of dying that came "out of the blue", once while relaxing at home. For two months he has constantly worried about another one and has stopped exercising in case it triggers an attack. Cardiac tests were normal.','Recurrent unexpected attacks plus over a month of worry and behaviour change. He avoids the sensations (exercise), not places where escape is hard, which would suggest agoraphobia.'],
+['agora','social','Hiba, 45, has for a year avoided buses, supermarkets, queues and crowded markets because she fears she couldn\'t get out or get help if she felt faint. She now only goes out with her sister.','Fear of several agoraphobic situations because escape or help might not be available. In social anxiety the fear is of being judged by others.'],
+['social','avpd','Omar, 19, has for over a year avoided speaking in seminars and eating in the canteen because he fears others will notice him blushing and think he is stupid. He drops courses that require presentations.','Fear of scrutiny and negative evaluation in social and performance situations for 6+ months. Avoidant personality disorder is a broader, lifelong pattern of inadequacy across almost all relationships (the two often co-occur).'],
+['phobia','panic','Lea, 31, has refused blood tests for years and has fainted at the sight of needles. She postponed needed dental treatment because of it.','Marked fear of a specific stimulus that is avoided. Fainting is typical of the blood-injection-injury type (a vasovagal response). Her fear is cued by needles, unlike the unexpected attacks of panic disorder.'],
+['sep','social','Adam, 7, has refused to go to school for 6 weeks since his parents\' divorce. He cries when his mother leaves, worries she will have an accident and needs her nearby to fall asleep.','Fear of separation and of harm to the attachment figure, with 3 or more symptoms for over 4 weeks. His school refusal is about leaving his mother, not about being judged.'],
+['ocd','gad','Bilal, 22, has intrusive thoughts that he left the door unlocked and his family will be harmed. He checks the locks 30 times before leaving, which takes over an hour a day. He knows the checking is excessive but feels unbearable anxiety if he stops.','Intrusive, unwanted thoughts (obsessions) neutralized by repetitive checking (compulsions) taking over an hour a day. Specify good or fair insight.'],
+['bdd','social','Dana, 17, spends hours a day checking mirrors and hiding what she sees as a misshapen nose. Others say it looks normal. She has stopped going to parties.','Preoccupation with a defect others can\'t see, with repetitive checking. Her avoidance comes from the appearance concern, not from a general fear of social judgment.'],
+['hoard','ocd','Georges, 66, has kept newspapers, bags and broken appliances for decades. His rooms can no longer be used for their purpose and he becomes very distressed at the idea of throwing anything away.','Persistent difficulty discarding, a felt need to save and clutter that blocks living areas. It isn\'t driven by obsessions, as saving would be in OCD.'],
+['ptsd','acute','Rami, 28, was caught in a car bomb explosion 4 months ago. He has nightmares and flashbacks, avoids the street where it happened, feels detached from his family, blames himself and startles at loud noises.','Trauma exposure plus intrusions, avoidance, negative thoughts and mood, and hyperarousal for more than 1 month. Within the first month it would be acute stress disorder.'],
+['acute','ptsd','Zeina, 33, was robbed at gunpoint 10 days ago. Since then she has had nightmares, feels as if things aren\'t real, avoids going out at night and can\'t sleep.','Trauma-related symptoms starting 3 days to 1 month after the event. If they last beyond a month, the diagnosis becomes PTSD.'],
+['adjust','mdd','Ziad, 45, has felt down and tearful and has had trouble focusing at work since his business partner left the company 6 weeks ago. He sleeps normally, still enjoys his children\'s activities and has no other symptoms of depression.','Distress starting within 3 months of a stressor that doesn\'t meet criteria for a depressive episode (he has only low mood and poor concentration).'],
+['pgd','mdd','Samira, 60, lost her husband 18 months ago. Nearly every day she longs for him intensely, can\'t accept that he is gone, feels part of her has died and avoids anything that reminds her of him. She has withdrawn from her social life.','Over 12 months after the death, daily yearning plus disbelief, identity disruption and avoidance of reminders. The focus is the loss of the person, rather than the pervasive low mood and worthlessness of depression.'],
+['ssd','iad','Nadia, 42, has had stomach pain for a year. Despite normal investigations, she spends hours a day researching her symptoms, has seen six doctors and believes something serious is being missed.','A real, distressing symptom with excessive thoughts and behaviours about it for over 6 months. In illness anxiety disorder, somatic symptoms are absent or mild.'],
+['iad','ssd','Joe, 35, has no physical symptoms, but since reading an article a year ago he has been convinced he has a brain tumour. He checks himself for headaches daily and has had two normal MRI scans, but remains anxious.','Preoccupation with having a serious illness for 6+ months without significant symptoms, with excessive checking (care-seeking type).'],
+['fnd','ssd','Layla, 24, developed weakness in her right arm after a family argument. On examination her strength returns when her attention is distracted, a finding inconsistent with neurological disease. Scans are normal.','Motor symptoms with positive findings showing incompatibility with neurological disease. The argument may be noted, but a stressor isn\'t required for the diagnosis.'],
+['an','bn','Rima, 16, eats about 600 kcal a day and runs every morning. Her weight is well below normal for her age and height. She says she is "still fat" around her thighs and is terrified of gaining weight.','Restriction leading to significantly low weight, fear of weight gain and disturbed body image (restricting type). Bulimia nervosa occurs at normal or higher weight.'],
+['bn','bed','Sara, 21, is of normal weight. About twice a week for the past 6 months she has eaten a very large amount of food within an hour, felt out of control, then made herself vomit. Her self-worth depends heavily on her shape.','Binges with compensatory vomiting at least weekly for 3 months, with self-worth tied to shape. Binge-eating disorder has no regular compensatory behaviour.'],
+['bed','bn','Hassan, 40, has for the past year eaten very large amounts of food in secret about twice a week, eating rapidly until uncomfortably full and feeling disgusted afterwards. He does not vomit, fast or over-exercise.','Weekly binges for 3+ months with distress and associated features, without compensatory behaviour.'],
+['adhd','odd','Karl, 10, is described by his teacher and parents as constantly fidgeting, interrupting, losing his things and failing to finish tasks. These problems have been present since he was 5, both at home and at school.','Inattentive and hyperactive-impulsive symptoms since early childhood (before 12) in 2 settings: combined presentation. His behaviour comes from poor attention and impulse control, not from deliberate defiance.'],
+['autism','adhd','Ali, 4, rarely makes eye contact, doesn\'t point to share interest and plays alone lining up toy cars. He gets very distressed if his routine changes and flaps his hands when excited.','Deficits in social communication (eye contact, joint attention) plus restricted, repetitive behaviour (lining up, insistence on sameness, hand flapping) from early development.'],
+['tic','ocd','Leo, 11, has had eye blinking and shoulder shrugging since age 7, and throat clearing and sniffing sounds for the past 2 years. The tics come and go in intensity.','Multiple motor tics and at least one vocal tic for more than a year, starting before 18. Tics are not preceded by obsessions, as compulsions are.'],
+['delirium','ncd','Mr Haddad, 82, was admitted with pneumonia. Over two days he has become confused, worse at night, can\'t keep his attention on a conversation and sees insects on the wall. His family says he was sharp last week.','Acute onset, fluctuating course, impaired attention and a medical cause. Neurocognitive disorder develops gradually with attention usually preserved early on.'],
+['ncd','delirium','Mrs Khoury, 78, has become more forgetful over 3 years: she repeats questions, got lost driving to her daughter\'s house and now needs help with bills and medications. Her attention in conversation is normal.','Gradual decline over years with loss of independence in complex daily activities, and normal attention. That makes it major rather than mild NCD.'],
+['aud2','aud1','Marc, 39, drinks most evenings. In the past year he has drunk more than he intended, tried and failed to cut down, missed work because of hangovers and needs much more alcohol to feel an effect. He continues despite arguments with his wife about it.','Count the criteria: more than intended, failed attempts to cut down, failing work obligations, tolerance, and continued use despite social problems. That is 5, which is moderate (4–5).'],
+['bpd','bp2','Lara, 25, has had a pattern since her teens of intense, unstable relationships, frantic efforts to avoid being left, mood shifts lasting a few hours, chronic emptiness, impulsive spending and self-harm when relationships break down.','A long-standing pattern meeting at least 5 of 9 criteria. Her mood shifts last hours and react to events, unlike the distinct multi-day episodes of bipolar disorder.'],
+['aspd','npd','Victor, 30, has repeated arrests for theft and assault, lies to get money, has never kept a job and shows no remorse. School records show truancy, fire-setting and cruelty to animals from age 12.','Adult disregard for others\' rights with conduct disorder before 15. Narcissistic personality disorder centres on grandiosity and a need for admiration rather than law-breaking.'],
+['avpd','social','Rawad, 33, has turned down promotions involving teamwork, has few friends and only gets involved with people if he is sure they like him. He sees himself as inferior and unappealing, and this has been true since adolescence in almost every area of his life.','A pervasive pattern of inhibition, inadequacy and fear of rejection since early adulthood. Social anxiety disorder can be limited to certain situations; here it is his whole way of relating.'],
+['npd','aspd','Elias, 45, expects special treatment at work, exaggerates his achievements, believes only top people can understand him and is enraged when colleagues don\'t admire him. He shows little empathy for his team.','Grandiosity, need for admiration, entitlement and lack of empathy. No history of law-breaking or conduct disorder, which antisocial PD would need.'],
+['did','dpdr','Christine, 29, has gaps in memory for everyday events; she finds clothes she doesn\'t remember buying. Friends describe her sometimes acting like "a different person" with a different name and voice. She has a history of severe childhood abuse.','Distinct identity states plus recurrent amnesia for everyday events. Depersonalization/derealization disorder has neither.'],
+['dpdr','scz','Paul, 22, has felt for months as if he is watching himself from outside, as if his body isn\'t his and the world looks foggy and unreal. He knows these are only feelings and that reality hasn\'t changed.','Persistent detachment and unreality with intact reality testing. Because he knows it isn\'t real, it is not psychosis.'],
+['insomnia','gad','Mona, 50, has had trouble falling asleep and wakes at 4 a.m. at least four nights a week for the past 5 months, despite having enough time in bed. She is exhausted and irritable during the day, and has no other psychiatric disorder.','Poor sleep at least 3 nights a week for 3+ months despite adequate opportunity, with daytime impairment. There is no wider worry pattern to suggest generalized anxiety.']
+];
+var CASES = RAW.map(function (r, i) { return { id: 'c' + i, kind: 'case', a: r[0], alt: r[1], text: r[2], why: r[3] }; });
+
+// ---------- Numbers drill: [question, answer, wrong1, wrong2, wrong3, note] ----------
+var NUM = [
+['Major depressive episode: minimum duration', '2 weeks', '1 week', '1 month', '6 months', ''],
+['Major depressive episode: minimum number of symptoms', '5 of 9, including low mood or loss of interest', '3 of 9', '4 of 9, including low mood', '6 of 9', ''],
+['Persistent depressive disorder in adults: minimum duration', '2 years', '6 months', '1 year', '5 years', 'In children and adolescents it is 1 year.'],
+['Manic episode: minimum duration', '1 week, or any duration if hospitalized', '4 days', '2 weeks', '3 days', ''],
+['Hypomanic episode: minimum duration', '4 consecutive days', '1 week', '2 days', '2 weeks', ''],
+['Cyclothymic disorder in adults: minimum duration', '2 years', '1 year', '6 months', '4 years', 'In children and adolescents it is 1 year.'],
+['Schizophrenia: minimum total duration', '6 months, with at least 1 month of active symptoms', '1 month', '3 months, with 2 weeks of active symptoms', '1 year', ''],
+['Schizophreniform disorder: duration', '1 month to less than 6 months', '1 day to 1 month', '6 months to 1 year', '2 weeks to 3 months', ''],
+['Brief psychotic disorder: duration', 'At least 1 day, less than 1 month', 'Less than 1 day', '1 to 6 months', '1 week to 3 months', 'Full return to previous functioning is required.'],
+['Delusional disorder: minimum duration of delusions', '1 month', '1 week', '6 months', '1 year', ''],
+['Schizoaffective disorder: psychosis without a mood episode for at least…', '2 weeks', '1 week', '1 month', '6 months', ''],
+['Generalized anxiety disorder: minimum duration', '6 months', '1 month', '3 months', '1 year', ''],
+['Panic disorder: worry or behaviour change after an attack, for at least…', '1 month', '1 week', '3 months', '6 months', ''],
+['Social anxiety disorder, specific phobia and agoraphobia: typical minimum duration', '6 months', '1 month', '3 months', '1 year', ''],
+['Separation anxiety disorder in children: minimum duration', '4 weeks', '2 weeks', '3 months', '6 months', 'In adults it typically lasts 6 months or more.'],
+['PTSD: symptoms must last…', 'More than 1 month', 'More than 2 weeks', 'More than 3 months', 'More than 6 months', ''],
+['Acute stress disorder: time frame after the trauma', '3 days to 1 month', 'The first 48 hours', '1 to 3 months', 'Up to 6 months', ''],
+['Adjustment disorder: symptoms begin within…', '3 months of the stressor', '1 month of the stressor', '6 months of the stressor', '1 year of the stressor', ''],
+['Adjustment disorder: symptoms end within…', '6 months after the stressor or its consequences end', '1 month after', '3 months after', '1 year after', ''],
+['Prolonged grief disorder in adults: at least … after the death', '12 months', '6 months', '2 months', '2 years', 'In children and adolescents it is 6 months.'],
+['Bulimia nervosa: binges and compensation at least…', 'Once a week for 3 months', 'Twice a week for 3 months', 'Once a week for 6 months', 'Once a month for 1 year', '"Twice a week" was the old DSM-IV threshold.'],
+['Binge-eating disorder: binges at least…', 'Once a week for 3 months', 'Twice a week for 6 months', 'Once a week for 1 month', 'Daily for 2 weeks', ''],
+['Anorexia nervosa in DSM-5: amenorrhea is…', 'No longer a criterion', 'Required for 3 cycles', 'Required for 6 cycles', 'Required only in adults', ''],
+['ADHD: several symptoms must be present before age…', '12', '7', '5', '18', '"Before 7" was the old DSM-IV rule.'],
+['ADHD from age 17: minimum symptoms in a domain', '5', '6', '4', '3', 'Under 17 it is 6.'],
+['Tourette\'s disorder: duration and onset', 'More than 1 year, onset before 18', '6 months, onset before 12', '1 month, onset before 18', '2 years, onset before 21', ''],
+['Oppositional defiant disorder: minimum duration', '6 months', '3 months', '12 months', '1 month', ''],
+['Disruptive mood dysregulation disorder: onset and duration', 'Onset before 10, symptoms for 12 months', 'Onset before 12, symptoms for 6 months', 'Onset before 6, symptoms for 3 months', 'Onset before 18, symptoms for 1 month', 'First diagnosed between ages 6 and 18.'],
+['OCD: obsessions or compulsions take more than…', '1 hour a day (or cause distress or impairment)', '3 hours a day', '30 minutes a week', '1 hour a week', ''],
+['Alcohol use disorder: minimum for diagnosis', '2 of 11 criteria within 12 months', '1 criterion within 6 months', '3 of 11 within 12 months', '4 of 11 within 12 months', ''],
+['Alcohol use disorder with 4–5 criteria is…', 'Moderate', 'Mild', 'Severe', 'Not yet diagnosable', 'Mild is 2–3, severe is 6 or more.'],
+['Borderline personality disorder: minimum criteria', '5 of 9', '3 of 9', '4 of 9', '6 of 9', ''],
+['Antisocial personality disorder: age and history', 'At least 18, with conduct disorder before 15', 'At least 16, conduct disorder before 12', 'At least 18, no childhood history needed', 'At least 21, conduct disorder before 18', ''],
+['Insomnia disorder: frequency and duration', '3 nights a week for 3 months', '2 nights a week for 1 month', 'Every night for 2 weeks', '3 nights a week for 6 months', ''],
+['Somatic symptom disorder and illness anxiety disorder: typical duration', '6 months', '1 month', '3 months', '2 years', ''],
+['Functional neurological symptom disorder: a preceding psychological stressor…', 'Is not required', 'Must be identified', 'Must occur within 1 month', 'Must be a trauma', '']
+];
+var NUMS = NUM.map(function (r, i) { return { id: 'n' + i, kind: 'num', q: r[0], a: r[1], wrongs: [r[2], r[3], r[4]], note: r[5] }; });
+var ALL = {}; CASES.concat(NUMS).forEach(function (x) { ALL[x.id] = x; });
+
+// ---------- Storage ----------
+var KEY = 'dsm5-trainer-v1';
+var BOX_DAYS = [0, 1, 3, 7, 16, 35, 90];
+var MASTERED_BOX = 4;
+var SESSION_SIZE = 10;
+var DAY = 864e5;
+function blank() { return { cards: {}, conf: { S: [0, 0], T: [0, 0], G: [0, 0] } }; }
+function load() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.cards) return s; } catch (e) {} return blank(); }
+var S = load(); S.conf = S.conf || blank().conf;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function card(id) { return S.cards[id] || (S.cards[id] = { box: 0, due: 0, seen: 0, right: 0 }); }
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function $(id) { return document.getElementById(id); }
+
+// ---------- Tabs ----------
+var tabs = document.querySelectorAll('nav button'), current = 'practice';
+function show(name) {
+  current = name;
+  tabs.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'); });
+  ['practice', 'numbers', 'reference', 'progress'].forEach(function (t) { $('tab-' + t).hidden = t !== name; });
+  if ((name === 'practice' || name === 'numbers') && !(session && session.tab === name)) renderStart(name);
+  if (name === 'reference') renderReference();
+  if (name === 'progress') renderProgress();
+}
+tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.tab); }); });
+
+// ---------- Practice engine (cases and numbers share it) ----------
+var session = null;
+function pool(tab) { return tab === 'practice' ? CASES : NUMS; }
+function dueOf(list) { var t = Date.now(); return list.filter(function (x) { var c = S.cards[x.id]; return c && c.seen && c.due <= t; }); }
+function newOf(list) { return list.filter(function (x) { return !(S.cards[x.id] && S.cards[x.id].seen); }); }
+function missedOf(list) { return list.filter(function (x) { var c = S.cards[x.id]; return c && c.lapsed; }); }
+function masteredOf(list) { return list.filter(function (x) { var c = S.cards[x.id]; return c && c.box >= MASTERED_BOX; }).length; }
+
+function renderStart(tab) {
+  var list = pool(tab), due = dueOf(list).length, fresh = newOf(list).length, missed = missedOf(list).length, m = masteredOf(list);
+  var isCase = tab === 'practice';
+  $('tab-' + tab).innerHTML = '<div class="panel"><h2>' + (isCase ? 'Diagnose the case' : 'Know the numbers') + '</h2>' +
+    '<p class="muted">' + (isCase
+      ? 'Read each vignette and choose the best DSM-5-TR diagnosis. One of the options is always its closest look-alike, so the explanation teaches the differential.'
+      : 'Durations, symptom counts and age cut-offs that decide diagnoses, including the ones that changed from DSM-IV.') +
+    ' Say how sure you are before answering. Right answers come back after longer and longer gaps; misses come back soon.</p>' +
+    '<div class="bar"><i style="width:' + Math.round(100 * m / list.length) + '%"></i></div>' +
+    '<p class="small muted">' + m + ' of ' + list.length + ' mastered · ' + due + ' due for review · ' + fresh + ' new</p>' +
+    '<div class="row" style="margin-top:12px"><button class="primary" id="' + tab + 'Start">' + (due + fresh ? 'Start a session' : 'Practise anyway') + '</button>' +
+    (missed ? '<button id="' + tab + 'Missed">Drill my misses (' + missed + ')</button>' : '') + '</div></div>' +
+    '<div class="panel small muted">Keys: <b>S</b> sure, <b>T</b> think so, <b>G</b> guess · <b>1–4</b> choose · <b>Enter</b> next.</div>';
+  $(tab + 'Start').onclick = function () { begin(tab, false); };
+  if (missed) $(tab + 'Missed').onclick = function () { begin(tab, true); };
+}
+
+function begin(tab, missedOnly) {
+  var list = pool(tab), q;
+  if (missedOnly) q = shuffle(missedOf(list));
+  else {
+    q = shuffle(dueOf(list)).concat(shuffle(newOf(list)));
+    if (!q.length) q = shuffle(list).sort(function (a, b) { return card(a.id).due - card(b.id).due; });
+  }
+  q = q.slice(0, SESSION_SIZE);
+  session = { tab: tab, queue: q, total: q.length, done: 0, right: 0, requeued: {} };
+  next();
+}
+
+function optionsFor(x) {
+  if (x.kind === 'num') return shuffle([{ t: x.a, ok: true }].concat(x.wrongs.map(function (w) { return { t: w }; })));
+  var chap = DX[x.a][0];
+  var same = shuffle(DX_IDS.filter(function (d) { return DX[d][0] === chap && d !== x.a && d !== x.alt; }));
+  var rest = shuffle(DX_IDS.filter(function (d) { return d !== x.a && d !== x.alt && same.indexOf(d) < 0; }));
+  var picks = [x.a, x.alt].concat(same.slice(0, 1)).concat(rest).slice(0, 4);
+  return shuffle(picks).map(function (d) { return { t: nm(d), id: d, ok: d === x.a }; });
+}
+
+function next() {
+  if (!session.queue.length) return finish();
+  session.item = session.queue.shift();
+  session.stage = 'ask'; session.conf = null; session.choice = null;
+  session.opts = optionsFor(session.item);
+  render();
+}
+
+function render() {
+  var x = session.item, el = $('tab-' + session.tab), answered = session.stage === 'done';
+  var h = '<div class="panel"><div class="bar"><i style="width:' + Math.round(100 * session.done / session.total) + '%"></i></div>' +
+    '<p class="small muted">' + (session.done + 1) + ' of ' + session.total + '</p>';
+  h += x.kind === 'case'
+    ? '<p class="case">' + esc(x.text) + '</p><div class="step">Most likely diagnosis?</div>'
+    : '<p class="case"><b>' + esc(x.q) + '</b></p>';
+  if (!answered) {
+    h += '<div class="conf" role="group" aria-label="How sure are you?">' + ['S:Sure', 'T:Think so', 'G:Guess'].map(function (c) {
+      var k = c.split(':'); return '<button data-conf="' + k[0] + '" aria-pressed="' + (session.conf === k[0]) + '">' + k[1] + ' (' + k[0] + ')</button>';
+    }).join('') + '</div><p class="small muted conf-hint">' + (session.conf ? 'Now choose an answer.' : 'First say how sure you are, then choose.') + '</p>';
+  }
+  h += '<div class="opts">' + session.opts.map(function (o, i) {
+    var cls = answered ? (o.ok ? ' right' : (i === session.choice ? ' wrong' : '')) : '';
+    return '<button class="opt' + cls + '" data-i="' + i + '"' + (answered ? ' disabled' : '') + '><kbd>' + (i + 1) + '</kbd><span>' + esc(o.t) + '</span></button>';
+  }).join('') + '</div>';
+  if (answered) {
+    var ok = session.opts[session.choice].ok;
+    h += '<div class="fb ' + (ok ? 'good' : 'bad') + '">';
+    if (x.kind === 'case') {
+      var pick = session.opts[session.choice];
+      h += '<p><b>' + (ok ? 'Right: ' : 'Not quite. It\'s ') + esc(nm(x.a)) + '.</b></p><p>' + esc(x.why) + '</p>' +
+        '<p class="small"><b>Key rule:</b> ' + esc(DX[x.a][2]) + '</p>' +
+        (!ok ? '<p class="small muted"><b>' + esc(nm(pick.id)) + ':</b> ' + esc(DX[pick.id][2]) + '</p>' : '');
+    } else {
+      h += '<p><b>' + (ok ? 'Right.' : 'Not quite. The answer is: ' + esc(x.a) + '.') + '</b></p>' + (x.note ? '<p class="small">' + esc(x.note) + '</p>' : '');
+    }
+    h += '</div><button class="primary next-btn">' + (session.queue.length ? 'Next (Enter)' : 'See results (Enter)') + '</button>';
+  }
+  el.innerHTML = h + '</div>';
+  el.querySelectorAll('[data-conf]').forEach(function (b) { b.onclick = function () { setConf(b.dataset.conf); }; });
+  el.querySelectorAll('[data-i]').forEach(function (b) { b.onclick = function () { answer(+b.dataset.i); }; });
+  var nb = el.querySelector('.next-btn'); if (nb) { nb.onclick = advance; nb.focus(); }
+}
+
+function setConf(c) { if (session.stage !== 'ask') return; session.conf = c; render(); }
+function advance() { session.done++; next(); }
+
+function answer(i) {
+  if (session.stage !== 'ask') return;
+  if (!session.conf) { var h = $('tab-' + session.tab).querySelector('.conf-hint'); h.textContent = 'Say how sure you are first (S, T or G). It trains you to notice when you really know.'; h.style.color = 'var(--warn)'; return; }
+  var x = session.item, ok = session.opts[i].ok, c = card(x.id);
+  session.choice = i; c.seen++; S.conf[session.conf][1]++;
+  if (ok) {
+    c.right++; S.conf[session.conf][0]++; session.right++;
+    c.box = Math.min(BOX_DAYS.length - 1, c.box + (session.conf === 'G' ? 0 : 1));
+    c.due = Date.now() + BOX_DAYS[c.box] * DAY;
+    if (c.box >= 2) c.lapsed = false;
+  } else {
+    c.box = 0; c.lapsed = true; c.due = Date.now() + 10 * 60 * 1000;
+    if (!session.requeued[x.id]) { session.requeued[x.id] = 1; session.queue.splice(Math.min(4, session.queue.length), 0, x); session.total++; }
+  }
+  c.last = Date.now(); save();
+  session.stage = 'done'; render();
+}
+
+function finish() {
+  var s = session, tab = s.tab; session = null;
+  var el = $('tab-' + tab);
+  el.innerHTML = '<div class="panel"><h2>Session done</h2>' +
+    '<p>' + s.right + ' of ' + s.done + ' right (' + (s.done ? Math.round(100 * s.right / s.done) : 0) + '%).</p>' +
+    '<p class="small muted">' + calibrationLine() + '</p>' +
+    '<div class="row"><button class="primary again-btn">Another session</button><button class="back-btn">Back</button></div></div>';
+  el.querySelector('.again-btn').onclick = function () { begin(tab, false); };
+  el.querySelector('.back-btn').onclick = function () { renderStart(tab); };
+}
+
+function calibrationLine() {
+  var c = S.conf, p = function (k) { return c[k][1] ? Math.round(100 * c[k][0] / c[k][1]) + '%' : '–'; };
+  return 'Calibration so far: when sure, ' + p('S') + ' right · when thinking so, ' + p('T') + ' · when guessing, ' + p('G') + '. Well calibrated means "sure" is near 100% and "guess" is much lower.';
+}
+
+document.addEventListener('keydown', function (e) {
+  if (!session || session.tab !== current || e.target.matches('input,textarea')) return;
+  var k = e.key.toUpperCase();
+  if (session.stage === 'ask' && k.length === 1 && 'STG'.indexOf(k) >= 0) { setConf(k); e.preventDefault(); return; }
+  if (session.stage === 'ask' && /^[1-4]$/.test(k) && +k <= session.opts.length) { answer(+k - 1); e.preventDefault(); return; }
+  if (e.key === 'Enter' && session.stage === 'done' && document.activeElement.tagName !== 'BUTTON') advance();
+});
+
+// ---------- Reference ----------
+function renderReference() {
+  var el = $('tab-reference');
+  el.innerHTML = '<div class="panel"><h2>Key rules by chapter</h2><input type="search" id="refQ" placeholder="Search, e.g. 6 months, psychosis, child" aria-label="Search diagnoses"><div id="refList"></div></div>';
+  function draw() {
+    var q = $('refQ').value.trim().toLowerCase(), chap = '', h = '';
+    DX_IDS.forEach(function (id) {
+      var d = DX[id];
+      if (q && (d[1] + ' ' + d[2] + ' ' + d[0]).toLowerCase().indexOf(q) < 0) return;
+      if (d[0] !== chap) { chap = d[0]; h += '<div class="chap">' + esc(chap) + '</div>'; }
+      var cases = CASES.filter(function (c) { return c.a === id; });
+      h += '<details><summary>' + esc(d[1]) + '</summary><p>' + esc(d[2]) + '</p>' +
+        (cases.length ? '<p class="small muted"><b>Main look-alike:</b> ' + esc(nm(cases[0].alt)) + '</p>' : '') + '</details>';
+    });
+    $('refList').innerHTML = h || '<p class="muted small">Nothing matches.</p>';
+  }
+  $('refQ').oninput = draw; draw();
+}
+
+// ---------- Progress ----------
+function renderProgress() {
+  function sum(list) { var s = 0, r = 0; list.forEach(function (x) { var c = S.cards[x.id]; if (c) { s += c.seen; r += c.right; } }); return [r, s]; }
+  var cs = sum(CASES), ns = sum(NUMS), t = Date.now();
+  var due = dueOf(CASES).length + dueOf(NUMS).length;
+  var per = {};
+  CASES.forEach(function (x) { var ch = DX[x.a][0], c = S.cards[x.id]; per[ch] = per[ch] || [0, 0]; if (c) { per[ch][0] += c.right; per[ch][1] += c.seen; } });
+  var chaps = Object.keys(per), tried = chaps.filter(function (ch) { return per[ch][1]; });
+  var weakest = tried.sort(function (a, b) { return per[a][0] / per[a][1] - per[b][0] / per[b][1]; })[0];
+  $('tab-progress').innerHTML = '<div class="stats">' +
+    '<div class="stat"><b>' + masteredOf(CASES) + '/' + CASES.length + '</b><span>cases mastered</span></div>' +
+    '<div class="stat"><b>' + masteredOf(NUMS) + '/' + NUMS.length + '</b><span>numbers mastered</span></div>' +
+    '<div class="stat"><b>' + (cs[1] ? Math.round(100 * cs[0] / cs[1]) : 0) + '%</b><span>cases right</span></div>' +
+    '<div class="stat"><b>' + due + '</b><span>due for review</span></div></div>' +
+    '<div class="panel"><h2>Cases by chapter</h2>' + (weakest ? '<p class="small muted">Weakest so far: <b>' + esc(weakest) + '</b>. Review it in Reference.</p>' : '') +
+    '<table><tr><th>Chapter</th><th>Correct</th></tr>' + chaps.map(function (ch) {
+      var p = per[ch]; return '<tr><td>' + esc(ch) + '</td><td>' + (p[1] ? p[0] + '/' + p[1] + ' (' + Math.round(100 * p[0] / p[1]) + '%)' : '<span class="muted">not yet</span>') + '</td></tr>';
+    }).join('') + '</table></div>' +
+    '<div class="panel small muted">' + calibrationLine() + '</div>' +
+    '<div class="panel"><button id="resetBtn">Reset progress</button></div>';
+  $('resetBtn').onclick = function () { if (confirm('Reset all progress in this app?')) { S = blank(); save(); session = null; renderProgress(); } };
+}
+
+renderStart('practice');
+})();
+</script>
+<script src="../assets/shell.js"></script>
+</body>
+</html>
