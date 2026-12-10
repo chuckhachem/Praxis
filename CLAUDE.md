@@ -9,7 +9,13 @@ A psychiatry study app: board-style questions, spaced repetition, memory hooks, 
 - `PROMPT.md`: a copy-paste prompt that rebuilds the app from the JSON. It is the full spec for the app's behaviour, look and data model.
 - `.nojekyll`: keeps GitHub Pages from running Jekyll. Leave it in place.
 
-## Rules
+## Other folders
+
+- `study-apps/`, `dodo-apps/` and `CelestLUBANKM1/` are copies of separate repos, each with its own README. The Praxis app itself is only the top-level `index.html` and `data/`.
+- `study-apps/` is the main collection: every app is one self-contained `index.html`, and `study-apps/sw.js`, `study-apps/manifest.webmanifest` and `study-apps/assets/shell.js` give it offline use, install and the study home. `dodo-apps/` is an older duplicate of it.
+- `CelestLUBANKM1/` is source only: read `CelestLUBANKM1/AGENTS.md` before editing it. Its GitHub Actions workflow in `CelestLUBANKM1/.github/` does not run from a subfolder.
+
+## Rules (Praxis app)
 
 - Content lives in two places. When you add, fix or remove questions, hooks, diagrams, atlas cards or playbook moves, change both `index.html` and `data/praxis-bank.json`, then update the counts in `README.md` and `PROMPT.md` if they changed.
 - Never invent, reword or drop existing questions unless asked. New questions follow the schema in `PROMPT.md` (an `mcq` needs at least 2 options, a valid `correctIndex` and `optionExplanations`; a `written` item needs `modelAnswer` and `keyPoints`), and their `domain` must already exist.
