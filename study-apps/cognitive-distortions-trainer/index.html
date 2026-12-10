@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cognitive Distortions Trainer</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#16181d;--muted:#5d6370;--line:#e2e0d8;--accent:#1f6f78;--accent-soft:rgba(31,111,120,.1);--good:#1e7a46;--good-soft:rgba(30,122,70,.1);--bad:#b03a2e;--bad-soft:rgba(176,58,46,.09);--warn:#9a5b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1015;--card:#171a21;--ink:#eceef3;--muted:#9aa1b0;--line:#272b35;--accent:#5cc3cc;--accent-soft:rgba(92,195,204,.12);--good:#5fd08f;--good-soft:rgba(95,208,143,.12);--bad:#ff8a7a;--bad-soft:rgba(255,138,122,.1);--warn:#ecb05a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+h1{font:600 26px/1.2 Georgia,"Times New Roman",serif;margin:0;flex:1}
+h2{font:600 20px/1.3 Georgia,"Times New Roman",serif;margin:0 0 6px}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 0 8px}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:16px}
+nav button{text-align:center;padding:9px 4px;font-size:14px}
+nav button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{cursor:default}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);text-align:center}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.ctx{color:var(--muted);font-size:14px;margin:0 0 6px}
+.thought{font:italic 500 21px/1.4 Georgia,"Times New Roman",serif;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%}
+.opt kbd{flex:none;font:600 12px/1 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:4px 6px;color:var(--muted)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.conf{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 12px}
+.conf button{flex:1;text-align:center;min-width:90px}
+.conf button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.fb{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:14px 0}
+.fb.good{border-color:var(--good)}
+.fb.bad{border-color:var(--bad)}
+.fb p{margin:4px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:600;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:13px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding:10px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600}
+summary span{font-weight:400;color:var(--muted);font-size:14px}
+.ex{font-style:italic}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+textarea,input,select{width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+textarea{min-height:64px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font-size:13px;padding:6px 10px;text-align:center}
+.chips button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent)}
+.rec{border-top:1px solid var(--line);padding:10px 0}
+.rec p{margin:3px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 4px 2px 0;color:var(--muted)}
+footer{margin-top:28px;font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body>
+<main>
+<header>
+  <h1>Cognitive Distortions Trainer</h1>
+  <a href="../index.html">← All apps</a>
+</header>
+
+<nav role="tablist">
+  <button role="tab" data-tab="practice" aria-selected="true">Practice</button>
+  <button role="tab" data-tab="learn" aria-selected="false">Learn</button>
+  <button role="tab" data-tab="record" aria-selected="false">Thought record</button>
+  <button role="tab" data-tab="progress" aria-selected="false">Progress</button>
+</nav>
+
+<section id="tab-practice"></section>
+<section id="tab-learn" hidden></section>
+<section id="tab-record" hidden></section>
+<section id="tab-progress" hidden></section>
+
+<footer>
+  The twelve distortions follow Aaron Beck and David Burns (<i>Feeling Good</i>, 1980). This is a study tool for learning CBT, not therapy. If you are struggling, talk to someone you trust or a mental health professional.
+</footer>
+</main>
+
+<script>
+(function () {
+'use strict';
+
+// ---------- Content ----------
+// Each distortion: name, short definition, example, question to challenge it, and the look-alike to tell it apart from.
+var D = {
+  aon:    { n: 'All-or-nothing thinking', def: 'Seeing things in only two categories. Anything short of perfect counts as total failure.', ex: '"If I don\'t get an A, I\'ve failed."', q: 'Is there a middle ground? What would 70% look like?', vs: ['over', 'Overgeneralization turns one event into a pattern ("always", "never"). All-or-nothing splits one event into perfect vs worthless.'] },
+  over:   { n: 'Overgeneralization', def: 'Treating one negative event as a never-ending pattern. Watch for "always", "never", "everyone", "nobody".', ex: '"Nobody ever wants to spend time with me."', q: 'Is it really always? How many exceptions can I find?', vs: ['label', 'Overgeneralization is about events ("I always forget things"). Labeling is about identity ("I am an idiot").'] },
+  filter: { n: 'Mental filter', def: 'Dwelling on one negative detail until the whole picture looks dark, like one drop of ink colouring a glass of water.', ex: '"I keep replaying the one critical comment."', q: 'What else happened that I\'m not looking at?', vs: ['disc', 'In a mental filter the positives are not even noticed. In discounting the positive they are noticed, then rejected as not counting.'] },
+  disc:   { n: 'Discounting the positive', def: 'Rejecting positive experiences by insisting they "don\'t count", so a negative belief survives contrary evidence.', ex: '"I only passed because the exam was easy."', q: 'If a friend did this, would I tell them it didn\'t count?', vs: ['filter', 'Discounting acknowledges the positive and then explains it away. A mental filter never registers it.'] },
+  mind:   { n: 'Mind reading', def: 'Concluding that someone thinks badly of you without checking, from little or no evidence.', ex: '"She looked at her watch. She thinks I\'m boring."', q: 'What is my evidence? Could I simply ask?', vs: ['fort', 'Mind reading claims to know what someone thinks now. Fortune telling predicts what will happen.'] },
+  fort:   { n: 'Fortune telling', def: 'Predicting that things will turn out badly and treating the prediction as an established fact.', ex: '"I\'m going to blank in the exam."', q: 'What has actually happened before? What other outcomes are possible?', vs: ['cat', 'Fortune telling predicts a bad outcome. Catastrophizing also blows up how terrible or unbearable it would be.'] },
+  cat:    { n: 'Catastrophizing (magnification)', def: 'Blowing up the importance or consequences of an event, chaining a small problem to the worst outcome, or assuming you could not cope.', ex: '"One B and my career is over."', q: 'What is the worst, best and most likely outcome? Could I cope with the worst?', vs: ['fort', 'Plain fortune telling predicts a bad outcome. Catastrophizing makes it a disaster you could not survive.'] },
+  emo:    { n: 'Emotional reasoning', def: 'Taking a feeling as evidence of the truth: "I feel it, so it must be so."', ex: '"I feel stupid, so I must be stupid."', q: 'What would I conclude from the facts alone, if I didn\'t feel this way?', vs: ['label', 'Labeling sums a person up from a behaviour. Emotional reasoning uses a feeling as the evidence.'] },
+  should: { n: 'Should statements', def: 'Rigid rules about how you or others must behave ("should", "must", "ought"). Aimed at yourself they bring guilt; at others, anger.', ex: '"I should never make mistakes."', q: 'Can I turn the "should" into "I\'d prefer…"? Whose rule is this?', vs: ['aon', 'All-or-nothing judges a result as perfect or failed. A should statement sets the rigid rule before anything happens.'] },
+  label:  { n: 'Labeling', def: 'Attaching a global label to yourself or someone else after one behaviour, instead of describing the behaviour.', ex: '"I\'m such an idiot." / "They\'re a difficult patient."', q: 'Am I describing a behaviour or a whole person?', vs: ['over', 'Labeling says what someone is. Overgeneralization says what always happens.'] },
+  pers:   { n: 'Personalization', def: 'Seeing yourself as the cause of a negative event that you were not, or were only partly, responsible for.', ex: '"The group did badly. It\'s all my fault."', q: 'What else contributed? If I drew a pie chart of the causes, how big is my slice?', vs: ['blame', 'Blame is the mirror image: putting all of the responsibility on others and none on yourself.'] },
+  blame:  { n: 'Blame', def: 'Holding others entirely responsible for your problems or feelings and overlooking your own part.', ex: '"It\'s entirely their fault the relationship failed."', q: 'What part, if any, did I play? What is in my control now?', vs: ['pers', 'Personalization puts all the responsibility on yourself; blame puts it all on others.'] }
+};
+var IDS = Object.keys(D);
+
+// Practice items: [distortion, look-alike, context, thought, why, balanced reframe, [flawed reframe, note], [flawed reframe, note]]
+var RAW = [
+['aon','filter','You got 17 out of 20 on a pharmacology quiz.','"If I didn\'t get every question right, I failed."','Only two categories exist here: perfect or failed. A mental filter would dwell on the three missed questions; here the problem is the pass/fail rule itself.','85% is a solid score. The three I missed show me exactly what to review.',['Scores don\'t matter anyway.','Dismisses something you care about, so you won\'t believe it.'],['I\'ll probably fail the real exam.','Swaps one distortion for another: fortune telling.']],
+['aon','over','You ate a takeaway dinner while on a healthy-eating plan.','"I\'ve ruined the whole week, so I might as well give up."','One lapse cancels everything: either on plan or ruined. Overgeneralization would turn it into a pattern ("I always fail diets").','One meal off plan is one meal. Six days went well, and tomorrow I can carry on.',['A takeaway is actually good for me.','Rationalizes instead of weighing the facts.'],['I never stick to anything.','Overgeneralization.']],
+['aon','pers','On your clinical placement, a patient cancels a second session.','"Either they love working with me or I\'m a bad therapist."','Only two options are offered, with nothing in between. Personalization would assume the cancellation is your fault; here the error is the false choice.','Cancellations have many causes. One cancellation says little about my work, and I can ask about it next time.',['Every patient loves working with me.','Unrealistic; it won\'t survive the next setback.'],['They cancelled because of something I said.','Personalization.']],
+['aon','label','A close friend forgot your birthday this year.','"So they\'re not a real friend after all."','One lapse moves them from "real friend" to "not a friend": only two boxes exist. Labeling would attach a trait word such as "selfish".','Good friends sometimes forget things. Ten years of friendship count for more than one missed date.',['Birthdays are meaningless anyway.','Brushes off the hurt instead of weighing it.'],['They\'re just a selfish person.','Labeling.']],
+
+['over','aon','An answer you gave in class is marked wrong.','"I always get these questions wrong."','One error becomes "always"; that word is the tell. All-or-nothing would split the result into perfect vs failure.','I got this one wrong. Last week I got most of them right. I\'ll check why this one tripped me up.',['I never get questions wrong.','Just as absolute, in the other direction.'],['I\'m stupid.','Labeling.']],
+['over','mind','One classmate says no when you suggest coffee.','"Nobody ever wants to spend time with me."','A single "no" is stretched to everybody, forever. Mind reading would claim to know what this one person thinks of you.','One person said no today. Others have said yes before, and I can ask someone else.',['Everyone secretly wants to spend time with me.','Over-positive and unfounded.'],['She said no because she finds me boring.','Mind reading.']],
+['over','pers','The bus was late and you missed the start of a lecture.','"Things like this always happen to me."','One late bus becomes a rule about your life. Personalization would make you the cause of the delay.','The bus was late today. Most days I arrive on time.',['I\'m the luckiest person alive.','Unfounded in the other direction.'],['I\'m hopeless at organizing my life.','Labeling.']],
+['over','fort','After one antidepressant trial that didn\'t help, a patient says:','"Medications never work for me."','One past trial is turned into "never". Fortune telling would predict that the next medication will fail; this thought makes a rule out of one event.','One medication didn\'t suit me. Many people need two or more trials before finding the right one.',['The next one will definitely work.','A promise nobody can make.'],['The next one is bound to fail too.','Fortune telling.']],
+
+['filter','disc','Your supervisor\'s feedback had eight positive points and one suggestion.','"All I can think about is that criticism. The feedback was bad."','One negative detail darkens the whole picture, and the positives are not even registered. In discounting the positive they would be noticed but dismissed.','Most of the feedback was positive. The one suggestion is useful for next time.',['The criticism was wrong anyway.','Throws away useful feedback.'],['The positive points were just politeness.','Discounting the positive.']],
+['filter','cat','A week away with friends included one evening with an argument.','"That fight is all I remember. The trip was spoiled."','Memory is filtered down to one evening, so the whole trip feels bad. Catastrophizing would blow the argument up into a disaster with big consequences.','We had one tense evening and six good days. I can remember both.',['The fight didn\'t matter at all.','Minimizes something that did upset you.'],['Our friendship is over now.','Catastrophizing.']],
+['filter','over','Your post got thirty kind comments and one rude one.','"I keep rereading the rude comment. Posting was a mistake."','Attention locks onto the one negative and the thirty positives fade out. Overgeneralization would claim it always happens.','One person was rude; thirty people liked it. I\'m glad I posted.',['Rude people don\'t exist for me.','Denial, not balance.'],['People always attack me online.','Overgeneralization.']],
+['filter','aon','In a role-play interview you built good rapport but forgot to ask about suicide risk.','"I keep replaying the moment I forgot the risk question. That\'s all the interview was."','The one omission fills the whole view. All-or-nothing would rate the whole interview a total failure because it wasn\'t perfect.','Missing the risk question matters, and I\'ll practise it. I also built good rapport, which I can keep doing.',['Risk questions aren\'t that important.','False: risk assessment is an essential part of every interview.'],['I\'ll never be a competent clinician.','Fortune telling.']],
+
+['disc','filter','You passed your statistics exam.','"That doesn\'t count. The exam was easy."','The success is noticed and then disqualified. In a mental filter it would not be noticed at all.','I studied and I passed. Even if the exam was fair, my preparation is part of why.',['I\'m a statistics genius.','Overshoots into grandiosity.'],['Anyone could have passed it.','Still discounting.']],
+['disc','mind','A friend compliments your presentation.','"They\'re just being nice. They have to say that."','The compliment is explained away so it doesn\'t count. There\'s a little mind reading in it, but the core move is rejecting a positive.','Maybe they meant it. I can just say thank you.',['They think I\'m the best presenter they know.','Mind reading in a positive direction.'],['They\'re secretly laughing at me.','Mind reading.']],
+['disc','aon','A patient\'s PHQ-9 has dropped from 18 to 9 over six weeks. They say:','"It\'s only because work was quieter. It\'s not real progress."','Real progress is credited to chance so it doesn\'t count. All-or-nothing would say "unless I\'m fully better, nothing has changed."','The score halved. A quieter month may have helped, and so did the work I put in.',['I\'m completely cured.','Overshoots: a score of 9 still means mild symptoms.'],['I\'ll relapse as soon as work gets busy.','Fortune telling.']],
+['disc','aon','You are praised for staying calm with an agitated patient.','"That was nothing. Real clinicians do that every day."','The achievement is acknowledged and then shrunk to nothing. All-or-nothing would say you are either a real clinician or not one.','It was a hard situation and I handled it. Experienced clinicians do it often, and today so did I.',['I\'m the best in the team.','Grandiose.'],['Next time I\'ll panic.','Fortune telling.']],
+
+['mind','emo','Your supervisor glances at their watch while you present a case.','"They think I\'m boring and incompetent."','You claim to know what they think from a glance at a watch. Emotional reasoning would conclude from your own feeling ("I feel boring, so I am").','They might be checking the time for their next meeting. If I\'m unsure, I can ask for feedback.',['They think I\'m brilliant.','Still mind reading, just positive.'],['I always bore people.','Overgeneralization.']],
+['mind','pers','A classmate hasn\'t replied to your message for a day.','"She\'s angry with me."','You assume her thoughts without any evidence. Personalization would make you the cause of something; here the error is claiming to know her mind.','She may just be busy. I won\'t know until she replies or I ask.',['She\'s definitely fine with me.','Also a guess.'],['Things I say always upset people.','Overgeneralization.']],
+['mind','over','In a group session, one member yawns while you speak.','"Everyone here thinks what I\'m saying is stupid."','From one yawn you read the minds of the whole group. Overgeneralization would make a rule about the future ("this always happens").','One person yawned; people yawn when they\'re tired. Others were nodding.',['Everyone found it fascinating.','Mind reading in a positive direction.'],['I\'ll never speak in a group again.','Fortune telling, and it feeds avoidance.']],
+['mind','fort','Your partner is quiet at dinner.','"They\'re bored with me."','You decide what they\'re thinking from silence alone. Fortune telling would predict something about the future, such as a break-up.','Quiet can mean tired or preoccupied. I can ask how their day went.',['Quiet means everything is perfect.','Another guess.'],['They\'re going to leave me.','Fortune telling.']],
+
+['fort','cat','The night before your oral exam.','"I\'m going to blank and fail."','A specific bad outcome is predicted as if certain. Catastrophizing would add that failing would be unbearable or ruin everything.','I\'ve prepared. I might stumble on a question, and I\'ve recovered from stumbles before.',['I\'ll definitely get top marks.','Still a prediction stated as fact.'],['If I fail, my career is over.','Catastrophizing.']],
+['fort','mind','You\'re thinking about asking a question in a lecture.','"If I ask, the lecturer will find it obvious."','This predicts what will happen if you act, which is what keeps avoidance going. Mind reading is about what someone thinks right now.','Other students probably have the same question. I won\'t know the reaction unless I ask.',['Everyone will be impressed by my question.','A positive prediction is still a guess.'],['I never understand anything in this course.','Overgeneralization.']],
+['fort','cat','A patient with panic disorder is about to start a supermarket exposure.','"If I go in, I\'ll have a panic attack."','The outcome is predicted as fact before trying. Catastrophizing would go further: "and I\'ll die" or "I won\'t be able to bear it".','I might feel anxious. Anxiety peaks and passes, and I\'ve been in shops before.',['I won\'t feel any anxiety at all.','Unrealistic: exposure usually brings some anxiety, and that is how it works.'],['A panic attack in there could kill me.','Catastrophizing.']],
+['fort','over','You\'re starting a new therapy approach with a patient.','"It won\'t work. Nothing will help this patient."','The failure is foretold before starting. Overgeneralization would draw a rule from past events instead.','I don\'t know yet. I can try it and review progress in a few sessions.',['This approach will definitely cure them.','A promise nobody can make.'],['I\'m a hopeless therapist.','Labeling.']],
+
+['cat','fort','You made a small dosing error in a practice case and caught it yourself.','"This is a disaster. I\'ll be thrown out of the programme."','A small, corrected error is chained to a career-ending outcome. Plain fortune telling would predict an outcome without inflating it like this.','I caught the error, which is what checking is for. I\'ll learn from it.',['Errors don\'t matter in practice cases.','Dismisses a useful learning moment.'],['I\'m a dangerous person.','Labeling.']],
+['cat','emo','Your heart is racing after a strong coffee.','"What if it\'s a heart attack? I could die right here."','A common sensation is blown up to the worst possible outcome. Emotional reasoning would be "I feel scared, so something must be wrong".','Coffee often speeds up my heart and it\'s already slowing. If I get chest pain or it doesn\'t settle, I\'ll get checked.',['Nothing could ever be wrong with my heart.','False reassurance.'],['I feel scared, so something must be wrong.','Emotional reasoning.']],
+['cat','aon','You got a B instead of an A in one course.','"My average is ruined. I\'ll never get into a residency."','One grade is inflated into the end of a career. All-or-nothing would say a B means you are a failure.','One B lowers my average a little. Selection looks at much more than one grade.',['Grades are irrelevant to residency.','Not true, and you won\'t believe it.'],['A B means I\'m average, so I\'m a failure.','All-or-nothing.']],
+['cat','filter','Your laptop crashed and you lost an hour of notes.','"This is the worst thing that could happen. I can\'t cope."','An annoying setback is magnified into something unbearable. A mental filter would fixate on it while ignoring the rest of a good day.','Losing an hour is annoying. I can rewrite the key points and turn on autosave.',['It doesn\'t matter at all.','Minimizes real frustration.'],['I always mess things up.','Overgeneralization.']],
+
+['emo','label','Just before a viva.','"I feel stupid, so I must be stupid."','A feeling is taken as proof of a fact. Labeling would assign the trait from a behaviour; here the "evidence" is a feeling.','Feeling stupid is nerves talking. My results so far show I understand the material.',['I\'m smarter than the examiners.','Grandiose.'],['I\'ll freeze and fail.','Fortune telling.']],
+['emo','cat','A patient with OCD has just touched a door handle.','"I feel contaminated, so my hands must be dirty."','The feeling of contamination is treated as proof of contamination. Catastrophizing would jump to a serious illness.','This feeling is the OCD alarm, not evidence of germs. Door handles are an everyday risk I can live with.',['Door handles are completely sterile.','Not true, and arguing about germs feeds the OCD.'],['If I don\'t wash, I\'ll get seriously ill.','Catastrophizing.']],
+['emo','should','You feel guilty after saying no to a friend\'s request.','"I feel guilty, so I must have done something wrong."','Guilt is taken as proof of wrongdoing. A should statement would be the rule behind it ("I should always help").','Guilt can follow any "no". Setting a reasonable limit isn\'t wrong.',['Guilt never means anything.','Sometimes guilt does point to something worth fixing.'],['I should always help my friends.','Should statement.']],
+['emo','fort','You look at your exam timetable and feel overwhelmed.','"I feel hopeless, so it must be hopeless."','The feeling of hopelessness is used as evidence. Fortune telling would predict a specific failure.','Feeling hopeless doesn\'t make it hopeless. A weekly plan will show what\'s doable.',['Everything is totally fine.','Dismisses real stress.'],['I\'ll fail every exam.','Fortune telling.']],
+
+['should','aon','You took a weekend off revision.','"I should be studying every single day."','A rigid rule produces guilt when it\'s broken. All-or-nothing would judge the result ("the week is wasted").','Rest helps memory. I\'d like to study most days, and a weekend off is part of a plan I can keep up.',['Studying is pointless anyway.','Dismisses a goal you care about.'],['I\'m lazy.','Labeling.']],
+['should','label','A colleague arrives late to a team meeting.','"People must always be on time. It\'s unacceptable."','A rigid rule for others, producing anger when it\'s broken. Labeling would turn the colleague into "a disrespectful person".','I\'d prefer people to be on time. There may be a reason; if it keeps happening, I can mention it.',['Lateness doesn\'t bother me at all.','Denies a real preference.'],['They\'re a selfish person.','Labeling.']],
+['should','label','As a trainee, you felt sad after hearing a patient\'s story.','"A good therapist shouldn\'t be affected by patients."','A rigid rule about how you must feel. Labeling would call yourself "too weak for this job".','Being moved is human and can tell me something about the patient. Supervision is the place to talk it through.',['My feelings never affect my work.','Unrealistic: noticing your own reactions (countertransference) is part of the job.'],['I\'m too sensitive for this job.','Labeling.']],
+['should','aon','You made a mistake in front of others.','"I should never make mistakes."','An impossible rule guarantees guilt. All-or-nothing would judge you as a total failure for one mistake.','Everyone makes mistakes. I\'d like to make fewer, and I can learn from this one.',['Mistakes don\'t matter.','Some do; the point is to learn from them.'],['I\'m an idiot.','Labeling.']],
+
+['label','over','You forgot to submit a form on time.','"I\'m such an idiot."','One behaviour becomes the whole person. Overgeneralization would say "I always forget things"; labeling says "I am" something.','I forgot a form. I\'ll set a reminder for next time.',['I\'m perfect.','Swaps one label for another.'],['I always forget everything.','Overgeneralization.']],
+['label','blame','A patient shouts at the reception staff.','"They\'re just a difficult patient."','A whole person is summed up in one label, which shuts down curiosity about the behaviour. Blame would make them responsible for your own feelings.','They shouted at reception. Something upset them, perhaps pain, waiting or fear. I can find out.',['Shouting is fine.','Ignores a real problem.'],['They always cause trouble.','Overgeneralization.']],
+['label','aon','You ate a whole packet of biscuits.','"I\'m a pig with no self-control."','A behaviour is turned into a global, harsh identity. All-or-nothing would say the whole diet is ruined.','I ate more than I meant to, maybe because I was tired or hungry. It\'s a behaviour, not who I am.',['It doesn\'t matter what I eat.','Dismisses a goal you care about.'],['Now my diet is ruined.','All-or-nothing.']],
+['label','emo','You didn\'t speak up in a seminar.','"I\'m a coward."','One silence is turned into who you are. Emotional reasoning would be "I feel like a coward, so I am one".','I didn\'t speak today. I spoke last week, and next time I can prepare one comment.',['I\'m the bravest person in the class.','Swaps one label for another.'],['I\'ll never speak up.','Fortune telling.']],
+
+['pers','blame','Your study group did badly on a group project.','"It\'s all my fault."','You take full responsibility for an outcome many people and factors shaped. Blame is the mirror image: putting all of it on others.','Several things went wrong, including time and coordination. My part was the late draft, which I can fix next time.',['It\'s entirely the others\' fault.','Blame.'],['I always ruin group work.','Overgeneralization.']],
+['pers','label','A patient relapsed into drinking after a stressful month.','"I failed them. A better therapist would have prevented this."','You make yourself the cause of an outcome with many causes. Labeling would call yourself "a bad therapist".','Relapse is common in recovery and has many causes. I can help them return to treatment.',['They chose to drink; it has nothing to do with therapy.','Swings to blame.'],['I\'m a useless therapist.','Labeling.']],
+['pers','mind','Your parents argue at dinner.','"They argue because of me."','You place yourself at the centre of something between them. Mind reading would claim to know what they think of you.','They have their own disagreements. I\'m not the cause of everything that happens between them.',['They\'re terrible parents.','Labeling and blame.'],['They must think I\'m a burden.','Mind reading.']],
+['pers','mind','A friend seems sad when you meet.','"I must have done something to upset them."','You assume you are the cause without evidence. Mind reading is close, but the key move here is taking responsibility.','Many things could be going on for them. I can ask if they\'re OK.',['Their mood is none of my business.','Swings to indifference.'],['I\'m a bad friend.','Labeling.']],
+
+['blame','should','You failed a quiz you didn\'t revise for.','"The lecturer set unfair questions. It\'s their fault."','All the responsibility goes to someone else and your own part is left out. A should statement would be "lecturers should make quizzes easy".','Some questions were hard, and I also didn\'t revise. Next time I\'ll start a week earlier.',['I\'m hopeless at everything.','Swings to self-labeling.'],['Lecturers always try to trick us.','Overgeneralization.']],
+['blame','label','Your relationship has ended.','"It\'s entirely their fault the relationship failed."','All the responsibility is put on the other person. Labeling would call them "a terrible person".','We both played a part. Looking at my part helps me in my next relationship.',['It\'s entirely my fault.','Personalization.'],['They\'re a terrible person.','Labeling.']],
+['blame','emo','You\'re stressed and you snap at your sibling.','"They made me angry. I had no choice."','Your reaction is put entirely on them, as if you had no part in it. Emotional reasoning would treat your anger as proof they did wrong.','I was stressed and they annoyed me. How I responded is my part, and I can apologise.',['I\'m a terrible sibling.','Labeling.'],['They always start it.','Overgeneralization.']],
+['blame','pers','Your team\'s case presentation ran over time.','"The others talked too long. It had nothing to do with me."','The problem is placed entirely on others. Personalization would be the reverse: "I ruined it".','Several of us ran long, me included. Next time we can time a practice run.',['I ruined the whole presentation.','Personalization.'],['They\'re inconsiderate people.','Labeling.']]
+];
+var ITEMS = RAW.map(function (r, i) {
+  return { id: 'i' + i, d: r[0], alt: r[1], ctx: r[2], th: r[3], why: r[4], good: r[5], bads: [r[6], r[7]] };
+});
+
+// ---------- Storage ----------
+var KEY = 'distortions-trainer-v1';
+var BOX_DAYS = [0, 1, 3, 7, 16, 35, 90];
+var MASTERED_BOX = 4;
+var SESSION_SIZE = 10;
+var DAY = 864e5;
+function load() {
+  try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.cards) return s; } catch (e) {}
+  return { cards: {}, records: [], conf: { S: [0, 0], T: [0, 0], G: [0, 0] }, reframes: [0, 0] };
+}
+var S = load();
+S.records = S.records || []; S.conf = S.conf || { S: [0, 0], T: [0, 0], G: [0, 0] }; S.reframes = S.reframes || [0, 0];
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function card(id) { return S.cards[id] || (S.cards[id] = { box: 0, due: 0, seen: 0, right: 0 }); }
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function $(id) { return document.getElementById(id); }
+
+// ---------- Tabs ----------
+var tabs = document.querySelectorAll('nav button');
+function show(name) {
+  tabs.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'); });
+  ['practice', 'learn', 'record', 'progress'].forEach(function (t) { $('tab-' + t).hidden = t !== name; });
+  if (name === 'practice' && !session) renderStart();
+  if (name === 'learn') renderLearn();
+  if (name === 'record') renderRecord();
+  if (name === 'progress') renderProgress();
+}
+tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.tab); }); });
+
+// ---------- Practice ----------
+var session = null;
+function dueItems() {
+  var t = Date.now();
+  return ITEMS.filter(function (it) { var c = S.cards[it.id]; return c && c.seen && c.due <= t; });
+}
+function newItems() { return ITEMS.filter(function (it) { return !(S.cards[it.id] && S.cards[it.id].seen); }); }
+function missedItems() { return ITEMS.filter(function (it) { var c = S.cards[it.id]; return c && c.lapsed; }); }
+
+function renderStart() {
+  var due = dueItems().length, fresh = newItems().length, missed = missedItems().length;
+  var mastered = ITEMS.filter(function (it) { var c = S.cards[it.id]; return c && c.box >= MASTERED_BOX; }).length;
+  $('tab-practice').innerHTML =
+    '<div class="panel"><h2>Spot the distortion, then reframe it</h2>' +
+    '<p class="muted">Each round shows a real-life automatic thought. Name the main distortion, say how sure you are, then pick the most balanced response. Questions you get right come back after longer and longer gaps; misses come back soon.</p>' +
+    '<div class="bar"><i style="width:' + Math.round(100 * mastered / ITEMS.length) + '%"></i></div>' +
+    '<p class="small muted">' + mastered + ' of ' + ITEMS.length + ' thoughts mastered · ' + due + ' due for review · ' + fresh + ' new</p>' +
+    '<div class="row" style="margin-top:12px">' +
+    '<button class="primary" id="startBtn">' + (due + fresh ? 'Start a session' : 'Practise anyway') + '</button>' +
+    (missed ? '<button id="missedBtn">Drill my missed thoughts (' + missed + ')</button>' : '') +
+    '</div></div>' +
+    '<div class="panel small muted">Keys: <b>1–4</b> choose · <b>S</b> sure, <b>T</b> think so, <b>G</b> guess · <b>Enter</b> next.</div>';
+  $('startBtn').onclick = function () { begin('normal'); };
+  if (missed) $('missedBtn').onclick = function () { begin('missed'); };
+}
+
+function begin(mode) {
+  var pool;
+  if (mode === 'missed') pool = shuffle(missedItems());
+  else {
+    var due = shuffle(dueItems()), fresh = shuffle(newItems());
+    pool = due.concat(fresh);
+    if (!pool.length) pool = shuffle(ITEMS.slice()).sort(function (a, b) { return card(a.id).due - card(b.id).due; });
+  }
+  session = { queue: pool.slice(0, SESSION_SIZE), done: 0, right: 0, conf: null, stage: 'id', requeued: {}, total: Math.min(pool.length, SESSION_SIZE) };
+  next();
+}
+
+function next() {
+  if (!session.queue.length) return finish();
+  session.item = session.queue.shift();
+  session.stage = 'id'; session.conf = null; session.choice = null;
+  var it = session.item;
+  var others = shuffle(IDS.filter(function (x) { return x !== it.d && x !== it.alt; })).slice(0, 2);
+  session.opts = shuffle([it.d, it.alt].concat(others));
+  renderItem();
+}
+
+function renderItem() {
+  var it = session.item, done = session.done;
+  var h = '<div class="panel">' +
+    '<div class="bar"><i style="width:' + Math.round(100 * done / session.total) + '%"></i></div>' +
+    '<p class="small muted">Thought ' + (done + 1) + ' · ' + session.queue.length + ' more in this session</p>' +
+    '<p class="ctx">' + esc(it.ctx) + '</p><p class="thought">' + esc(it.th) + '</p>';
+  if (session.stage === 'id' || session.stage === 'idDone') {
+    h += '<div class="step">Step 1 · Which distortion is the main one?</div>';
+    if (session.stage === 'id') {
+      h += '<div class="conf" role="group" aria-label="How sure are you?">' +
+        ['S:Sure', 'T:Think so', 'G:Guess'].map(function (c) { var k = c.split(':'); return '<button data-conf="' + k[0] + '" aria-pressed="' + (session.conf === k[0]) + '">' + k[1] + ' (' + k[0] + ')</button>'; }).join('') +
+        '</div><p class="small muted" id="confHint">' + (session.conf ? 'Now choose an answer.' : 'First say how sure you are, then choose.') + '</p>';
+    }
+    h += '<div class="opts">' + session.opts.map(function (d, i) {
+      var cls = '';
+      if (session.stage === 'idDone') { if (d === it.d) cls = ' right'; else if (d === session.choice) cls = ' wrong'; }
+      return '<button class="opt' + cls + '" data-i="' + i + '"' + (session.stage === 'idDone' ? ' disabled' : '') + '><kbd>' + (i + 1) + '</kbd><span>' + esc(D[d].n) + '</span></button>';
+    }).join('') + '</div>';
+    if (session.stage === 'idDone') {
+      var ok = session.choice === it.d, dd = D[it.d];
+      h += '<div class="fb ' + (ok ? 'good' : 'bad') + '"><p><b>' + (ok ? 'Right: ' : 'Not quite. It\'s ') + esc(dd.n) + '.</b></p>' +
+        '<p>' + esc(it.why) + '</p>' +
+        (!ok && session.choice !== it.alt ? '<p class="small muted">' + esc(D[session.choice].n) + ': ' + esc(D[session.choice].def) + '</p>' : '') +
+        '<p class="small"><b>Question to challenge it:</b> ' + esc(dd.q) + '</p></div>' +
+        '<button class="primary" id="toReframe">Next: reframe it (Enter)</button>';
+    }
+  } else {
+    h += '<div class="step">Step 2 · Which response is the most balanced?</div>';
+    h += '<div class="opts">' + session.refOpts.map(function (o, i) {
+      var cls = '';
+      if (session.stage === 'refDone') { if (o.good) cls = ' right'; else if (i === session.refChoice) cls = ' wrong'; }
+      return '<button class="opt' + cls + '" data-r="' + i + '"' + (session.stage === 'refDone' ? ' disabled' : '') + '><kbd>' + (i + 1) + '</kbd><span>' + esc(o.t) + '</span></button>';
+    }).join('') + '</div>';
+    if (session.stage === 'refDone') {
+      var good = session.refOpts[session.refChoice].good;
+      h += '<div class="fb ' + (good ? 'good' : 'bad') + '"><p><b>' + (good ? 'Yes.' : 'Not the most balanced.') + '</b> A balanced response stays believable: it keeps what is true, looks at all the evidence and points to a next step. It doesn\'t just swap in a positive thought.</p>' +
+        session.refOpts.filter(function (o) { return !o.good; }).map(function (o) { return '<p class="small muted">"' + esc(o.t) + '": ' + esc(o.note) + '</p>'; }).join('') +
+        '</div><button class="primary" id="nextBtn">' + (session.queue.length ? 'Next thought (Enter)' : 'See results (Enter)') + '</button>';
+    }
+  }
+  h += '</div>';
+  $('tab-practice').innerHTML = h;
+
+  document.querySelectorAll('[data-conf]').forEach(function (b) { b.onclick = function () { setConf(b.dataset.conf); }; });
+  document.querySelectorAll('[data-i]').forEach(function (b) { b.onclick = function () { answer(+b.dataset.i); }; });
+  document.querySelectorAll('[data-r]').forEach(function (b) { b.onclick = function () { reframe(+b.dataset.r); }; });
+  if ($('toReframe')) $('toReframe').onclick = toReframe;
+  if ($('nextBtn')) $('nextBtn').onclick = function () { session.done++; next(); };
+  var f = $('toReframe') || $('nextBtn'); if (f) f.focus();
+}
+
+function setConf(c) { if (session.stage !== 'id') return; session.conf = c; renderItem(); }
+
+function answer(i) {
+  if (session.stage !== 'id') return;
+  if (!session.conf) { var hint = $('confHint'); hint.textContent = 'Say how sure you are first (S, T or G). It trains you to notice when you really know.'; hint.style.color = 'var(--warn)'; return; }
+  var it = session.item, ok = session.opts[i] === it.d, c = card(it.id);
+  session.choice = session.opts[i];
+  c.seen++; S.conf[session.conf][1]++;
+  if (ok) {
+    c.right++; S.conf[session.conf][0]++; session.right++;
+    // A lucky guess doesn't move the card up as far as a sure answer.
+    c.box = Math.min(BOX_DAYS.length - 1, c.box + (session.conf === 'G' ? 0 : 1));
+    c.due = Date.now() + BOX_DAYS[c.box] * DAY;
+    if (c.box >= 2) c.lapsed = false;
+  } else {
+    c.box = 0; c.lapsed = true; c.due = Date.now() + 10 * 60 * 1000;
+    if (!session.requeued[it.id]) { session.requeued[it.id] = 1; session.queue.splice(Math.min(4, session.queue.length), 0, it); session.total++; }
+  }
+  c.last = Date.now();
+  save();
+  session.stage = 'idDone';
+  renderItem();
+}
+
+function toReframe() {
+  var it = session.item;
+  session.refOpts = shuffle([{ t: it.good, good: true }, { t: it.bads[0][0], note: it.bads[0][1] }, { t: it.bads[1][0], note: it.bads[1][1] }]);
+  session.stage = 'ref';
+  renderItem();
+}
+
+function reframe(i) {
+  if (session.stage !== 'ref') return;
+  session.refChoice = i;
+  S.reframes[1]++; if (session.refOpts[i].good) S.reframes[0]++;
+  save();
+  session.stage = 'refDone';
+  renderItem();
+}
+
+function finish() {
+  var s = session; session = null;
+  var pct = s.done ? Math.round(100 * s.right / s.done) : 0;
+  $('tab-practice').innerHTML = '<div class="panel"><h2>Session done</h2>' +
+    '<p>You named ' + s.right + ' of ' + s.done + ' distortions correctly (' + pct + '%).</p>' +
+    '<p class="small muted">' + calibrationLine() + '</p>' +
+    '<div class="row"><button class="primary" id="againBtn">Another session</button><button id="homeBtn">Back</button></div></div>';
+  $('againBtn').onclick = function () { begin('normal'); };
+  $('homeBtn').onclick = renderStart;
+}
+
+function calibrationLine() {
+  var c = S.conf, p = function (k) { return c[k][1] ? Math.round(100 * c[k][0] / c[k][1]) + '%' : '–'; };
+  return 'Calibration so far: when sure, ' + p('S') + ' right · when thinking so, ' + p('T') + ' · when guessing, ' + p('G') + '. Well calibrated means "sure" is near 100% and "guess" is much lower.';
+}
+
+document.addEventListener('keydown', function (e) {
+  if ($('tab-practice').hidden || !session || e.target.matches('input,textarea,select')) return;
+  var k = e.key.toUpperCase();
+  if (session.stage === 'id' && 'STG'.indexOf(k) >= 0 && k.length === 1) { setConf(k); e.preventDefault(); return; }
+  if (/^[1-4]$/.test(k)) {
+    var n = +k - 1;
+    if (session.stage === 'id' && n < session.opts.length) { answer(n); e.preventDefault(); }
+    else if (session.stage === 'ref' && n < session.refOpts.length) { reframe(n); e.preventDefault(); }
+    return;
+  }
+  if (e.key === 'Enter' && document.activeElement && document.activeElement.tagName !== 'BUTTON') {
+    if (session.stage === 'idDone') toReframe();
+    else if (session.stage === 'refDone') { session.done++; next(); }
+  }
+});
+
+// ---------- Learn ----------
+function renderLearn() {
+  $('tab-learn').innerHTML = '<div class="panel"><h2>The twelve distortions</h2>' +
+    '<p class="muted small">Cognitive distortions are habitual errors in thinking that keep low mood and anxiety going (Beck). In CBT you first learn to name them, then to test them against the evidence. Open each one, then practise.</p>' +
+    IDS.map(function (id) {
+      var d = D[id];
+      return '<details><summary>' + esc(d.n) + ' <span>' + esc(d.ex) + '</span></summary>' +
+        '<p>' + esc(d.def) + '</p>' +
+        '<p class="small"><b>Challenge it:</b> ' + esc(d.q) + '</p>' +
+        '<p class="small muted"><b>Don\'t confuse with ' + esc(D[d.vs[0]].n.toLowerCase()) + ':</b> ' + esc(d.vs[1]) + '</p></details>';
+    }).join('') + '</div>' +
+    '<div class="panel"><h2>How to challenge a thought</h2><ol class="small">' +
+    '<li><b>Catch it.</b> Write down the exact words that went through your mind.</li>' +
+    '<li><b>Name it.</b> Which distortion fits best? Often there are several; pick the main one.</li>' +
+    '<li><b>Test it.</b> What is the evidence for and against? What would I tell a friend?</li>' +
+    '<li><b>Balance it.</b> Write a response that is believable, not just positive, and re-rate how strongly you feel.</li>' +
+    '</ol><p class="small muted">Burns calls the over-positive answer a "rationalization": if you don\'t believe the new thought, the feeling won\'t change.</p></div>';
+}
+
+// ---------- Thought record ----------
+var picked = [];
+function renderRecord() {
+  picked = [];
+  var h = '<div class="panel"><h2>Thought record</h2>' +
+    '<p class="muted small">Practise on your own thoughts. What you write is saved only on this device.</p>' +
+    '<label for="trSit">Situation</label><textarea id="trSit" placeholder="Where were you, what happened?"></textarea>' +
+    '<label for="trFeel">Feeling and how strong (0–100)</label><div class="row"><input id="trFeel" placeholder="e.g. anxious" style="flex:2"><input id="trBefore" type="number" min="0" max="100" placeholder="0–100" style="flex:1"></div>' +
+    '<label for="trThought">Automatic thought</label><textarea id="trThought" placeholder="The exact words in your head"></textarea>' +
+    '<label>Distortions you notice</label><div class="chips" id="trChips">' + IDS.map(function (id) { return '<button type="button" data-d="' + id + '" aria-pressed="false">' + esc(D[id].n) + '</button>'; }).join('') + '</div>' +
+    '<p class="small muted" id="trQs"></p>' +
+    '<label for="trAlt">Balanced response</label><textarea id="trAlt" placeholder="What is a fairer, believable way to see it?"></textarea>' +
+    '<label for="trAfter">Feeling now (0–100)</label><input id="trAfter" type="number" min="0" max="100" placeholder="0–100">' +
+    '<div class="row" style="margin-top:14px"><button class="primary" id="trSave">Save record</button><span class="small muted" id="trMsg"></span></div></div>';
+  h += '<div class="panel"><h2>Saved records</h2>' + (S.records.length ? S.records.slice().reverse().map(function (r) {
+    return '<div class="rec"><p class="small muted">' + new Date(r.at).toLocaleString() + '</p>' +
+      (r.sit ? '<p><b>Situation:</b> ' + esc(r.sit) + '</p>' : '') +
+      '<p><b>Thought:</b> <i>' + esc(r.th) + '</i></p>' +
+      (r.ds.length ? '<p>' + r.ds.map(function (d) { return '<span class="tag">' + esc(D[d] ? D[d].n : d) + '</span>'; }).join('') + '</p>' : '') +
+      (r.alt ? '<p><b>Balanced:</b> ' + esc(r.alt) + '</p>' : '') +
+      (r.feel || r.before !== '' ? '<p class="small muted">' + esc(r.feel || 'Feeling') + ': ' + (r.before === '' ? '?' : r.before) + ' → ' + (r.after === '' ? '?' : r.after) + '</p>' : '') +
+      '<button class="small" data-del="' + r.at + '">Delete</button></div>';
+  }).join('') : '<p class="muted small">None yet.</p>') + '</div>';
+  $('tab-record').innerHTML = h;
+  document.querySelectorAll('#trChips button').forEach(function (b) {
+    b.onclick = function () {
+      var d = b.dataset.d, on = picked.indexOf(d) < 0;
+      if (on) picked.push(d); else picked.splice(picked.indexOf(d), 1);
+      b.setAttribute('aria-pressed', on);
+      $('trQs').innerHTML = picked.map(function (x) { return '<b>' + esc(D[x].n) + ':</b> ' + esc(D[x].q); }).join('<br>');
+    };
+  });
+  $('trSave').onclick = function () {
+    var th = $('trThought').value.trim();
+    if (!th) { $('trMsg').textContent = 'Write the automatic thought first.'; return; }
+    function num(v) { v = v.trim(); if (v === '') return ''; var n = Math.max(0, Math.min(100, Math.round(+v))); return isNaN(n) ? '' : n; }
+    S.records.push({ at: Date.now(), sit: $('trSit').value.trim(), feel: $('trFeel').value.trim(), before: num($('trBefore').value), th: th, ds: picked.slice(), alt: $('trAlt').value.trim(), after: num($('trAfter').value) });
+    save(); renderRecord(); $('trMsg').textContent = 'Saved.';
+  };
+  document.querySelectorAll('[data-del]').forEach(function (b) {
+    b.onclick = function () {
+      if (!confirm('Delete this record?')) return;
+      S.records = S.records.filter(function (r) { return String(r.at) !== b.dataset.del; });
+      save(); renderRecord();
+    };
+  });
+}
+
+// ---------- Progress ----------
+function renderProgress() {
+  var seen = 0, right = 0, mastered = 0, due = 0, t = Date.now();
+  var per = {}; IDS.forEach(function (id) { per[id] = [0, 0, 0]; });
+  ITEMS.forEach(function (it) {
+    var c = S.cards[it.id]; per[it.d][2]++;
+    if (!c || !c.seen) return;
+    seen += c.seen; right += c.right; per[it.d][0] += c.right; per[it.d][1] += c.seen;
+    if (c.box >= MASTERED_BOX) mastered++;
+    if (c.due <= t) due++;
+  });
+  var weakest = IDS.filter(function (id) { return per[id][1]; }).sort(function (a, b) { return per[a][0] / per[a][1] - per[b][0] / per[b][1]; })[0];
+  $('tab-progress').innerHTML =
+    '<div class="stats">' +
+    '<div class="stat"><b>' + mastered + '/' + ITEMS.length + '</b><span>mastered</span></div>' +
+    '<div class="stat"><b>' + (seen ? Math.round(100 * right / seen) : 0) + '%</b><span>named correctly</span></div>' +
+    '<div class="stat"><b>' + (S.reframes[1] ? Math.round(100 * S.reframes[0] / S.reframes[1]) : 0) + '%</b><span>best reframe chosen</span></div>' +
+    '<div class="stat"><b>' + due + '</b><span>due for review</span></div></div>' +
+    '<div class="panel"><h2>By distortion</h2>' + (weakest ? '<p class="small muted">Weakest so far: <b>' + esc(D[weakest].n) + '</b>. Read it again in Learn.</p>' : '') +
+    '<table><tr><th>Distortion</th><th>Correct</th></tr>' + IDS.map(function (id) {
+      var p = per[id];
+      return '<tr><td>' + esc(D[id].n) + '</td><td>' + (p[1] ? p[0] + '/' + p[1] + ' (' + Math.round(100 * p[0] / p[1]) + '%)' : '<span class="muted">not yet</span>') + '</td></tr>';
+    }).join('') + '</table></div>' +
+    '<div class="panel small muted">' + calibrationLine() + '</div>' +
+    '<div class="panel"><button id="resetBtn">Reset practice progress</button> <span class="small muted">Thought records are kept.</span></div>';
+  $('resetBtn').onclick = function () {
+    if (!confirm('Reset all practice progress? Your thought records are kept.')) return;
+    S.cards = {}; S.conf = { S: [0, 0], T: [0, 0], G: [0, 0] }; S.reframes = [0, 0]; save(); renderProgress();
+  };
+}
+
+renderStart();
+})();
+</script>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

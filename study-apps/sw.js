@@ -12,6 +12,7 @@ const APPS = [
   'psychiatry-mastery/',
   'clinical-judgment-trainer/',
   'psychiatric-drug-reference/',
+  'cognitive-distortions-trainer/',
   'lu-m1-clinical-psychology/',
   'm1-exam-question-bank/',
   'chemistry-physics-foundations/'
