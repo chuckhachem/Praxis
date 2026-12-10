@@ -28,6 +28,14 @@ The user wants every study app they create to also show up in their Claude app a
 | cognitive-distortions-trainer | b8b4312e-4e98-4277-abe1-8326a02780f1 |
 | dsm5-diagnosis-trainer | 52a9c9fa-398e-4541-8dd1-479b57156118 |
 | defense-mechanisms-trainer | 000a25bb-d1c6-4a2c-ad6c-5b26aea6b408 |
+| psychiatry-mastery | 7537d62c-0e3c-44ca-9ade-0a48fbd8d937 |
+| clinical-judgment-trainer | 371681a9-1dfb-449b-bc84-e8f9370fd4f8 |
+| psychiatric-drug-reference | d30933a5-b334-498b-8759-4bbb761adf8c |
+| lu-m1-clinical-psychology | 778a0d9f-11c0-454e-8223-d3dfc3bae0c7 |
+| m1-exam-question-bank | b673af38-4c3e-44ce-936c-2b142e54fc67 |
+| chemistry-physics-foundations | 2f7f8c2d-c0f4-4a41-94c2-13189dfb64b3 |
+
+Some artifacts declare capabilities (`declare_capabilities`); keep them declared when you republish: psychiatric-drug-reference uses `sample` (its AI tab calls `window.claude.use('sample')`, so it only answers inside the Claude app), lu-m1-clinical-psychology uses `db`, `user`, `sample` and `downloads`, and m1-exam-question-bank uses `db` and `user`. Both database apps store data only under `data/users/<id>/`.
 
 Artifact progress is saved in the Claude app's own storage, separate from the GitHub Pages copy.
 

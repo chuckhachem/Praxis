@@ -836,18 +836,32 @@ function switchTab(tab) {
 const chatHistory = [];
 const SYSTEM = `You are PsychRx, an expert psychiatric pharmacologist and clinical consultant at the level of a senior psychopharmacologist. You advise psychiatrists and senior residents. Provide precise, evidence-based, clinically actionable answers. Be direct and expert-level — no hedging, no unnecessary disclaimers. Format responses clearly using bullet points (·) for lists. Use bold for key terms by wrapping in **asterisks**. Cover mechanisms, dosing, side effects, drug interactions, and clinical pearls with the depth expected of a top-tier consultation.`;
 
+// Uses Claude's built-in AI when the app runs as a Claude artifact (the "sample" capability).
+// Elsewhere (e.g. GitHub Pages) there is no Claude to ask, so it explains that instead.
+let samplerPromise = null;
+function getSampler() {
+  if (!samplerPromise) {
+    samplerPromise = (window.claude && typeof window.claude.use === 'function')
+      ? window.claude.use('sample').catch(() => null)
+      : Promise.resolve(null);
+  }
+  return samplerPromise;
+}
+
 async function callClaude(messages) {
   const offline = 'The AI assistant only works inside Claude. Open this app from your Claude account to use it; the drug reference and quiz work here.';
+  const sample = await getSampler();
+  if (!sample) return offline;
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1200,system:SYSTEM,messages})
-    });
-    if (!r.ok) return offline;
-    const d = await r.json();
-    return d.content?.find(b=>b.type==='text')?.text||'No response received.';
-  } catch (e) { return offline; }
+    // The sample call has no separate system prompt, so the instructions go in with the first message.
+    const msgs = messages.map((m, i) => i === 0 ? { role: m.role, content: SYSTEM + '\n\n---\n\n' + m.content } : m);
+    const r = await sample(msgs, { cache: false });
+    return (r && r.text) || 'No response received.';
+  } catch (e) {
+    if (e && e.code === 'rate_limited') return 'Claude is getting too many requests right now. Wait a minute and try again.';
+    if (e && e.code === 'not_granted') return offline;
+    return 'Something went wrong while asking Claude. Please try again.';
+  }
 }
 
 function appendMsg(role, text) {
