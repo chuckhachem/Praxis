@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dodo's Apps</title>
+<meta name="theme-color" content="#0e1015">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dodo's Apps">
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#16181d;--muted:#5d6370;--line:#e2e0d8;--accent:#1f6f78;--accent-soft:rgba(31,111,120,.1);--warn:#9a5b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1015;--card:#171a21;--ink:#eceef3;--muted:#9aa1b0;--line:#272b35;--accent:#5cc3cc;--accent-soft:rgba(92,195,204,.12);--warn:#ecb05a}}
+:root[data-theme="dark"]{--bg:#0e1015;--card:#171a21;--ink:#eceef3;--muted:#9aa1b0;--line:#272b35;--accent:#5cc3cc;--accent-soft:rgba(92,195,204,.12);--warn:#ecb05a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 16px env(safe-area-inset-bottom)}
+main{max-width:760px;margin:0 auto;padding:40px 0 64px}
+h1{font:600 30px/1.2 Georgia,"Times New Roman",serif;margin:0 0 6px}
+h3{font:600 13px/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:32px 0 10px}
+p.lede{color:var(--muted);margin:0 0 22px;max-width:60ch}
+.grid{display:grid;gap:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+a.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;color:inherit;text-decoration:none}
+a.card:hover{border-color:var(--accent)}
+a.card:focus-visible,button:focus-visible,a.primary:focus-visible,label.btn:focus-within{outline:2px solid var(--accent);outline-offset:2px}
+.card h2{margin:0 0 4px;font:600 19px/1.3 Georgia,"Times New Roman",serif}
+.card p{margin:0;color:var(--muted);font-size:14px}
+.tag{display:inline-block;margin-top:10px;font:12px ui-monospace,Menlo,monospace;color:var(--accent)}
+.status{display:block;margin-top:8px;font-size:13px;color:var(--ink)}
+.status:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.stat b{display:block;font:600 26px/1.1 Georgia,"Times New Roman",serif}
+.stat span{font-size:12px;color:var(--muted)}
+.days{display:flex;gap:4px;margin-top:14px;justify-content:center}
+.day{width:18px;height:18px;border-radius:5px;background:var(--line)}
+.day.some{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.day.full{background:var(--accent)}
+.day.today{outline:2px solid var(--ink);outline-offset:1px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,label.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:9px 14px;cursor:pointer}
+button.primary,a.primary{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:600}
+a.primary{display:inline-block;text-decoration:none;border-radius:10px;padding:9px 14px;font-size:14px}
+button:disabled{opacity:.6;cursor:default}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.note:empty{display:none}
+.note.warn{color:var(--warn)}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
+footer{margin-top:32px;color:var(--muted);font-size:13px}
+@media (max-width:480px){.stat b{font-size:22px}.day{width:14px;height:14px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Dodo's Apps</h1>
+  <p class="lede">Every study app we built together on Claude, in one place. Each one saves your progress in the browser you use it in.</p>
+
+  <section class="panel" aria-label="Your study">
+    <div class="stats">
+      <div class="stat"><b id="streak">0</b><span>day streak</span></div>
+      <div class="stat"><b id="todayMin">0</b><span>minutes today</span></div>
+      <div class="stat"><b id="weekMin">0</b><span>minutes this week</span></div>
+    </div>
+    <div class="days" id="days" aria-label="Study days over the last two weeks"></div>
+    <p class="note" id="streakNote" style="text-align:center">A day counts once you study for 2 minutes in any app.</p>
+    <div class="row" id="continueRow" style="margin-top:12px;justify-content:center" hidden></div>
+  </section>
+
+  <h3>Apps</h3>
+  <div class="grid">
+    <a class="card" href="psychiatry-mastery/index.html" data-app="psychiatry-mastery">
+      <h2>Psychiatry Mastery</h2>
+      <p>Board-level psychiatry: 2,425 questions across psychopharmacology, neuroscience, disorders, psychodynamics and psychotherapy, with spaced repetition, memory hooks, a receptor atlas, interview simulations and the Interview Playbook.</p>
+      <span class="status"></span>
+      <span class="tag">formerly Praxis</span>
+    </a>
+    <a class="card" href="clinical-judgment-trainer/index.html" data-app="clinical-judgment-trainer">
+      <h2>Clinical Judgment Trainer</h2>
+      <p>What to say next and what you are seeing: therapist responses, bedside pattern recognition (delirium, catatonia, serotonin toxicity and more) and case simulations, with a 40-year "clinical eye" meter.</p>
+      <span class="status"></span>
+      <span class="tag">formerly Praxis Clinic</span>
+    </a>
+    <a class="card" href="psychiatric-drug-reference/index.html" data-app="psychiatric-drug-reference">
+      <h2>Psychiatric Drug Reference</h2>
+      <p>Psychopharmacology by drug class: dosing tables, clinical pearls, warnings and interactions, plus a board-level quiz with spaced repetition and confidence ratings. The AI assistant and patient advisor work only in the Claude version.</p>
+      <span class="status"></span>
+      <span class="tag">formerly PsychRx</span>
+    </a>
+    <a class="card" href="lu-m1-clinical-psychology/index.html" data-app="lu-m1-clinical-psychology">
+      <h2>LU M1 Clinical Psychology</h2>
+      <p>The Lebanese University M1 courses on your semester timetable: cognitive tests, interviews, special cases, tools &amp; strategies, research methods, SPSS and the clinical internship, as MCQ practice with concept ladders.</p>
+      <span class="status"></span>
+      <span class="tag">formerly LUPRAX</span>
+    </a>
+    <a class="card" href="m1-exam-question-bank/index.html" data-app="m1-exam-question-bank">
+      <h2>M1 Exam Question Bank</h2>
+      <p>Spaced-repetition questions from the M1 course files and past exams, TFP (Clarkin, Yeomans &amp; Kernberg), Clinical Interviewing (Sommers-Flanagan) and a full statistics &amp; SPSS course.</p>
+      <span class="status"></span>
+      <span class="tag">formerly CelestLUBANKM1</span>
+    </a>
+    <a class="card" href="chemistry-physics-foundations/index.html" data-app="chemistry-physics-foundations">
+      <h2>Chemistry &amp; Physics Foundations</h2>
+      <p>Chemistry and physics from zero to tutor level, lesson by lesson, with etymology hooks, common misconceptions and questions that recycle until you get them right.</p>
+      <span class="status"></span>
+      <span class="tag">formerly Foundations</span>
+    </a>
+  </div>
+
+  <h3>Use without internet</h3>
+  <section class="panel">
+    <div class="row">
+      <button class="primary" id="offlineBtn" type="button">Save all apps for offline</button>
+      <button id="installBtn" type="button" hidden>Install as an app</button>
+    </div>
+    <p class="note" id="offlineNote">Saves every app on this device so it opens without internet.</p>
+    <p class="note" id="installNote"></p>
+  </section>
+
+  <h3>Back up your progress</h3>
+  <section class="panel">
+    <div class="row">
+      <button class="primary" id="exportBtn" type="button">Download backup</button>
+      <label class="btn" id="importLabel">Restore from backup<input type="file" id="importFile" accept="application/json,.json"></label>
+    </div>
+    <p class="note" id="backupNote">Your progress lives only in this browser. Clearing browsing data or changing phone erases it. A backup file saves every app's progress, and you can restore it on any device.</p>
+  </section>
+
+  <footer>Private collection of Charles (Dodo) Hachem.</footer>
+</main>
+<script src="assets/shell.js"></script>
+<script>
+(function () {
+  var HUB = 'dodo-hub:v1';
+  var BACKUP_META = 'dodo-hub:lastBackup';
+  var MIN = 120;
+  function read(key) { try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; } }
+  function dayKey(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  function ago(ts) {
+    var s = (Date.now() - ts) / 1000;
+    if (s < 90) return 'just now';
+    if (s < 3600) return Math.round(s / 60) + ' min ago';
+    if (s < 86400) return Math.round(s / 3600) + ' h ago';
+    var d = Math.round(s / 86400);
+    return d === 1 ? 'yesterday' : d + ' days ago';
+  }
+  function dur(secs) {
+    var m = Math.round(secs / 60);
+    return m < 60 ? m + ' min' : (m / 60).toFixed(m < 600 ? 1 : 0).replace(/\.0$/, '') + ' h';
+  }
+
+  // ---- Streak and study time
+  var hub = read(HUB) || {};
+  var days = hub.days || {};
+  var now = new Date();
+  var todayK = dayKey(now);
+  var streak = 0;
+  var cursor = new Date(now);
+  if ((days[todayK] || 0) < MIN) cursor.setDate(cursor.getDate() - 1); // an unfinished today doesn't break the streak
+  while ((days[dayKey(cursor)] || 0) >= MIN) { streak++; cursor.setDate(cursor.getDate() - 1); }
+  var week = 0;
+  var strip = document.getElementById('days');
+  for (var i = 13; i >= 0; i--) {
+    var d = new Date(now); d.setDate(d.getDate() - i);
+    var k = dayKey(d), secs = days[k] || 0;
+    if (i < 7) week += secs;
+    var el = document.createElement('span');
+    el.className = 'day' + (secs >= MIN ? ' full' : secs > 0 ? ' some' : '') + (i === 0 ? ' today' : '');
+    el.title = d.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' }) + ': ' + dur(secs);
+    strip.appendChild(el);
+  }
+  document.getElementById('streak').textContent = streak;
+  document.getElementById('todayMin').textContent = Math.round((days[todayK] || 0) / 60);
+  document.getElementById('weekMin').textContent = Math.round(week / 60);
+  if (streak && (days[todayK] || 0) < MIN) document.getElementById('streakNote').textContent = 'Study for 2 minutes today to keep your ' + streak + '-day streak.';
+
+  // ---- Per-app status
+  var apps = hub.apps || {};
+  function extra(app) {
+    try {
+      if (app === 'psychiatry-mastery') {
+        var p = read('praxis:state:v1');
+        if (p && p.stats && p.stats.total) return p.stats.total + ' answered · ' + Math.round(100 * p.stats.correct / p.stats.total) + '% correct';
+      }
+      if (app === 'psychiatric-drug-reference') {
+        var q = read('psychrx-quiz-v1');
+        if (q && q.cards) {
+          var c = Object.values(q.cards), t = Date.now();
+          var due = c.filter(function (x) { return x.due <= t; }).length;
+          var mastered = c.filter(function (x) { return x.box >= 4; }).length;
+          return mastered + ' mastered' + (due ? ' · ' + due + ' due for review' : '');
+        }
+      }
+    } catch (e) {}
+    return '';
+  }
+  var latest = null;
+  document.querySelectorAll('a.card[data-app]').forEach(function (card) {
+    var id = card.getAttribute('data-app'), a = apps[id], bits = [];
+    if (a && a.last) {
+      bits.push('Last studied ' + ago(a.last));
+      if (a.seconds >= 60) bits.push(dur(a.seconds) + ' total');
+      if (!latest || a.last > latest.last) latest = { last: a.last, title: card.querySelector('h2').textContent, href: card.getAttribute('href') };
+    }
+    var x = extra(id);
+    if (x) bits.push(x);
+    card.querySelector('.status').textContent = bits.join(' · ');
+  });
+  if (latest) {
+    var row = document.getElementById('continueRow');
+    var link = document.createElement('a');
+    link.className = 'primary'; link.href = latest.href; link.textContent = 'Continue: ' + latest.title;
+    row.appendChild(link); row.hidden = false;
+  }
+
+  // ---- Offline
+  var offlineBtn = document.getElementById('offlineBtn'), offlineNote = document.getElementById('offlineNote');
+  function ask(msg, onMessage) {
+    return navigator.serviceWorker.ready.then(function (reg) {
+      var ch = new MessageChannel();
+      ch.port1.onmessage = function (e) { onMessage(e.data); };
+      reg.active.postMessage(msg, [ch.port2]);
+    });
+  }
+  if (!('serviceWorker' in navigator) || (location.protocol !== 'https:' && location.hostname !== 'localhost')) {
+    offlineBtn.disabled = true;
+    offlineNote.textContent = 'Offline use works on the published site (https), not when the file is opened directly.';
+  } else {
+    ask({ type: 'status' }, function (m) {
+      if (m.saved.length === m.total) { offlineBtn.textContent = 'Update offline copies'; offlineNote.textContent = 'All ' + m.total + ' apps are saved on this device and open without internet. They also update themselves whenever you are online.'; }
+      else if (m.saved.length) offlineNote.textContent = m.saved.length + ' of ' + m.total + ' apps are saved on this device.';
+    });
+    offlineBtn.addEventListener('click', function () {
+      offlineBtn.disabled = true; offlineNote.textContent = 'Saving apps…';
+      ask({ type: 'cache-all' }, function (m) {
+        if (m.type === 'progress') offlineNote.textContent = 'Saving apps… ' + m.done + ' of ' + m.total;
+        if (m.type === 'done') {
+          offlineBtn.disabled = false;
+          offlineBtn.textContent = 'Update offline copies';
+          offlineNote.textContent = m.failed ? (m.total - m.failed) + ' of ' + m.total + ' apps saved. Check your connection and try again for the rest.' : 'All ' + m.total + ' apps are saved on this device and open without internet.';
+        }
+      });
+    });
+  }
+
+  // ---- Install
+  var installBtn = document.getElementById('installBtn'), installNote = document.getElementById('installNote'), deferred = null;
+  var standalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; installBtn.hidden = false; });
+  installBtn.addEventListener('click', function () { if (deferred) { deferred.prompt(); deferred = null; installBtn.hidden = true; } });
+  if (!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent)) installNote.textContent = 'On iPhone or iPad: tap Share, then "Add to Home Screen" to open these apps like a normal app.';
+
+  // ---- Backup and restore
+  var backupNote = document.getElementById('backupNote');
+  var last = Number(localStorage.getItem(BACKUP_META) || 0);
+  var hasProgress = Object.keys(apps).length > 0;
+  if (last) backupNote.textContent = 'Last backup ' + ago(last) + '. ' + (Date.now() - last > 14 * 86400000 ? 'Time for a new one: your progress lives only in this browser.' : 'Your progress lives only in this browser, so keep backups coming.');
+  else if (hasProgress) { backupNote.textContent = 'You have never backed up. Your progress lives only in this browser: clearing browsing data or changing phone erases it.'; backupNote.className = 'note warn'; }
+
+  document.getElementById('exportBtn').addEventListener('click', function () {
+    var data = {};
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (k !== BACKUP_META) data[k] = localStorage.getItem(k);
+    }
+    var file = { kind: 'dodo-apps-backup', version: 1, exportedAt: new Date().toISOString(), data: data };
+    var blob = new Blob([JSON.stringify(file)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'dodo-apps-backup-' + dayKey(new Date()) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    localStorage.setItem(BACKUP_META, String(Date.now()));
+    backupNote.className = 'note';
+    backupNote.textContent = 'Backup downloaded (' + Object.keys(data).length + ' saved items). Keep the file somewhere safe, like Google Drive.';
+  });
+
+  document.getElementById('importFile').addEventListener('change', function (e) {
+    var f = e.target.files[0]; e.target.value = '';
+    if (!f) return;
+    f.text().then(function (txt) {
+      var file;
+      try { file = JSON.parse(txt); } catch (err) { file = null; }
+      if (!file || file.kind !== 'dodo-apps-backup' || !file.data || typeof file.data !== 'object') {
+        backupNote.className = 'note warn'; backupNote.textContent = 'That file is not a Dodo\'s Apps backup, so nothing was changed.'; return;
+      }
+      var keys = Object.keys(file.data).filter(function (k) { return typeof file.data[k] === 'string'; });
+      var when = file.exportedAt ? new Date(file.exportedAt).toLocaleString() : 'an unknown date';
+      if (!confirm('Restore the backup from ' + when + '?\n\nThis replaces the progress saved in this browser for every app in the backup (' + keys.length + ' items).')) return;
+      keys.forEach(function (k) { localStorage.setItem(k, file.data[k]); });
+      location.reload();
+    });
+  });
+})();
+</script>
+</body>
+</html>
