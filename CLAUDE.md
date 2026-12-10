@@ -15,6 +15,22 @@ A psychiatry study app: board-style questions, spaced repetition, memory hooks, 
 - `study-apps/` is the main collection: every app is one self-contained `index.html`, and `study-apps/sw.js`, `study-apps/manifest.webmanifest` and `study-apps/assets/shell.js` give it offline use, install and the study home.
 - `CelestLUBANKM1/` is source only: read `CelestLUBANKM1/AGENTS.md` before editing it. Its GitHub Actions workflow in `CelestLUBANKM1/.github/` does not run from a subfolder.
 
+## Study apps as Claude artifacts
+
+The user wants every study app they create to also show up in their Claude app as an artifact. When you add or change an app in `study-apps/`:
+
+1. Use no `alert`, `confirm` or `prompt` (artifacts block them; use a two-click button like `armed()` in the trainers).
+2. Build a standalone copy: `python3 study-apps/tools/make-artifact.py <app-folder> <scratch>/<app>.html "<2–4 sentence search description>"`.
+3. Publish it with the claude-artifacts tools. Republish to the slug below if the app is listed (pass `base_version` from `get_artifact`); otherwise create a new artifact and add its slug here.
+
+| App | Artifact slug |
+|---|---|
+| cognitive-distortions-trainer | b8b4312e-4e98-4277-abe1-8326a02780f1 |
+| dsm5-diagnosis-trainer | 52a9c9fa-398e-4541-8dd1-479b57156118 |
+| defense-mechanisms-trainer | 000a25bb-d1c6-4a2c-ad6c-5b26aea6b408 |
+
+Artifact progress is saved in the Claude app's own storage, separate from the GitHub Pages copy.
+
 ## Rules (Praxis app)
 
 - Content lives in two places. When you add, fix or remove questions, hooks, diagrams, atlas cards or playbook moves, change both `index.html` and `data/praxis-bank.json`, then update the counts in `README.md` and `PROMPT.md` if they changed.
