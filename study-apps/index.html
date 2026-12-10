@@ -93,6 +93,12 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
       <span class="status"></span>
       <span class="tag">new</span>
     </a>
+    <a class="card" href="defense-mechanisms-trainer/index.html" data-app="defense-mechanisms-trainer">
+      <h2>Defense Mechanisms Trainer</h2>
+      <p>Psychoanalysis practice: name the defense in 48 vignettes (repression vs suppression, projection vs projective identification, splitting vs idealization and more), then place it on Vaillant's ladder from psychotic to mature.</p>
+      <span class="status"></span>
+      <span class="tag">new</span>
+    </a>
     <a class="card" href="cognitive-distortions-trainer/index.html" data-app="cognitive-distortions-trainer">
       <h2>Cognitive Distortions Trainer</h2>
       <p>CBT practice: name the distortion in 48 real-life automatic thoughts, tell look-alikes apart (mind reading vs fortune telling, labeling vs overgeneralization), pick the most balanced reframe, and keep your own thought records.</p>
@@ -210,6 +216,15 @@ footer{margin-top:32px;color:var(--muted);font-size:13px}
           var dsdue = dsc.filter(function (x) { return x.due <= dnow; }).length;
           var dsm = dsc.filter(function (x) { return x.box >= 4; }).length;
           if (dsc.length) return dsm + ' mastered' + (dsdue ? ' · ' + dsdue + ' due for review' : '');
+        }
+      }
+      if (app === 'defense-mechanisms-trainer') {
+        var df = read('defenses-trainer-v1');
+        if (df && df.cards) {
+          var dfc = Object.values(df.cards).filter(function (x) { return x.seen; }), fnow = Date.now();
+          var dfdue = dfc.filter(function (x) { return x.due <= fnow; }).length;
+          var dfm = dfc.filter(function (x) { return x.box >= 4; }).length;
+          if (dfc.length) return dfm + ' of 48 mastered' + (dfdue ? ' · ' + dfdue + ' due for review' : '');
         }
       }
       if (app === 'cognitive-distortions-trainer') {

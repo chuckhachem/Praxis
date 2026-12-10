@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Defense Mechanisms Trainer</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#16181d;--muted:#5d6370;--line:#e2e0d8;--accent:#1f6f78;--accent-soft:rgba(31,111,120,.1);--good:#1e7a46;--good-soft:rgba(30,122,70,.1);--bad:#b03a2e;--bad-soft:rgba(176,58,46,.09);--warn:#9a5b00}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1015;--card:#171a21;--ink:#eceef3;--muted:#9aa1b0;--line:#272b35;--accent:#5cc3cc;--accent-soft:rgba(92,195,204,.12);--good:#5fd08f;--good-soft:rgba(95,208,143,.12);--bad:#ff8a7a;--bad-soft:rgba(255,138,122,.1);--warn:#ecb05a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+header a{color:var(--muted);text-decoration:none;font-size:14px}
+h1{font:600 26px/1.2 Georgia,"Times New Roman",serif;margin:0;flex:1}
+h2{font:600 20px/1.3 Georgia,"Times New Roman",serif;margin:0 0 6px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+nav button{text-align:center;padding:9px 4px;font-size:14px}
+nav button[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:12px}
+button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left}
+button:hover:not(:disabled){border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:disabled{cursor:default}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent);text-align:center}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.case{font:400 18px/1.55 Georgia,"Times New Roman",serif;margin:0 0 14px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%}
+.opt kbd{flex:none;font:600 12px/1 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:4px 6px;color:var(--muted)}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.conf{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 8px}
+.conf button{flex:1;text-align:center;min-width:90px}
+.conf button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.fb{border-left:3px solid var(--accent);padding:4px 0 4px 12px;margin:14px 0}
+.fb.good{border-color:var(--good)}
+.fb.bad{border-color:var(--bad)}
+.fb p{margin:4px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin:6px 0 2px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.step{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent);font-weight:600;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:13px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding:9px 0}
+summary{cursor:pointer;font-weight:600}
+details p{margin:6px 0}
+.lvl{margin:18px 0 4px}
+.lvl:first-of-type{margin-top:4px}
+.lvl b{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent)}
+.lvl p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+footer{margin-top:28px;font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+</style>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+</head>
+<body>
+<main>
+<header>
+  <h1>Defense Mechanisms Trainer</h1>
+  <a href="../index.html">← All apps</a>
+</header>
+
+<nav role="tablist">
+  <button role="tab" data-tab="practice" aria-selected="true">Practice</button>
+  <button role="tab" data-tab="learn" aria-selected="false">Learn</button>
+  <button role="tab" data-tab="progress" aria-selected="false">Progress</button>
+</nav>
+
+<section id="tab-practice"></section>
+<section id="tab-learn" hidden></section>
+<section id="tab-progress" hidden></section>
+
+<footer>
+  Based on Anna Freud (<i>The Ego and the Mechanisms of Defence</i>, 1936), Melanie Klein (splitting, projective identification) and George Vaillant's hierarchy of defenses, as summarized in Kaplan &amp; Sadock. Other schemes, such as the DSM-IV Defensive Functioning Scale, group some defenses differently: they put splitting and idealization at an "image-distorting" level and denial at a "disavowal" level. The vignettes are invented for teaching.
+</footer>
+</main>
+
+<script>
+(function () {
+'use strict';
+
+// ---------- Levels (Vaillant) ----------
+var LV = {
+  psy: ['Psychotic (narcissistic)', 'External reality itself is ignored or rearranged. Normal in young children and in dreams; in adults it suggests psychosis or extreme stress.'],
+  imm: ['Immature', 'Common in adolescence, personality disorders and severe stress. They ease distress by distorting how others are seen or by turning feelings into action or symptoms, often at the cost of relationships.'],
+  neu: ['Neurotic', 'Common in everyday adult life. They change private feelings or how they are expressed; overused, they cause inhibition or neurotic symptoms.'],
+  mat: ['Mature', 'Healthy and adaptive. Feelings, thoughts and reality all stay in awareness and are balanced, so they help both the person and those around them.']
+};
+var LV_IDS = ['psy', 'imm', 'neu', 'mat'];
+
+// ---------- Defenses: [level, name, definition] ----------
+var DF = {
+  denial:   ['psy', 'Denial', 'Refusing to accept an external reality that is too painful, acting as if it did not exist.'],
+  distort:  ['psy', 'Distortion', 'Grossly reshaping external reality to fit inner needs, often through grandiose or wish-fulfilling delusions.'],
+  project:  ['imm', 'Projection', 'Attributing your own unacceptable feelings or impulses to someone else.'],
+  projid:   ['imm', 'Projective identification', 'Projecting part of yourself onto someone and then, through the relationship, pressuring them to feel or act in line with it. The person then reacts to what they induced (Klein).'],
+  split:    ['imm', 'Splitting', 'Seeing yourself or others as all good or all bad, unable to hold positive and negative views of the same person at once (Klein, Kernberg).'],
+  ideal:    ['imm', 'Idealization and devaluation', 'Attributing exaggerated positive qualities (idealization) or negative qualities (devaluation) to yourself or others.'],
+  actout:   ['imm', 'Acting out', 'Expressing an unconscious wish or feeling through impulsive action instead of feeling it and putting it into words.'],
+  passagg:  ['imm', 'Passive aggression', 'Expressing hostility indirectly, through procrastination, forgetting, lateness or stubbornness, while appearing to comply.'],
+  somat:    ['imm', 'Somatization', 'Turning emotional distress into bodily symptoms and focusing on them.'],
+  fantasy:  ['imm', 'Schizoid fantasy', 'Retreating into daydreams and an inner world to avoid conflict and the pain of real relationships, while knowing the fantasy is not real.'],
+  regress:  ['imm', 'Regression', 'Returning under stress to behaviour typical of an earlier stage of development.'],
+  repress:  ['neu', 'Repression', 'Unconsciously keeping a painful wish, feeling or memory out of awareness. Freud saw it as the basic defense.'],
+  displace: ['neu', 'Displacement', 'Redirecting a feeling from its real target to a safer one. The feeling stays your own.'],
+  reactform:['neu', 'Reaction formation', 'Managing an unacceptable impulse by adopting its exaggerated opposite.'],
+  intell:   ['neu', 'Intellectualization', 'Using excessive abstract thinking or technical detail to avoid feeling.'],
+  isol:     ['neu', 'Isolation of affect', 'Separating an idea or memory from the feeling that belongs with it, so the facts are remembered without the emotion.'],
+  ration:   ['neu', 'Rationalization', 'Justifying unacceptable behaviour, feelings or outcomes with plausible but self-serving reasons.'],
+  undo:     ['neu', 'Undoing', 'Doing something to symbolically cancel out an unacceptable thought or act.'],
+  dissoc:   ['neu', 'Dissociation', 'Temporarily altering consciousness, memory, identity or perception to escape distress.'],
+  sublim:   ['mat', 'Sublimation', 'Channelling an unacceptable impulse into a socially valued activity that still gratifies it.'],
+  suppr:    ['mat', 'Suppression', 'Consciously deciding to postpone attention to a conflict or feeling, while staying aware of it.'],
+  humor:    ['mat', 'Humor', 'Facing a painful situation openly while finding its funny side, easing tension without denying the problem.'],
+  altru:    ['mat', 'Altruism', 'Dealing with conflict by serving the needs of others and gaining real satisfaction from it.'],
+  antic:    ['mat', 'Anticipation', 'Realistically planning and emotionally preparing for a future difficulty.']
+};
+var DF_IDS = Object.keys(DF);
+function nm(id) { return DF[id][1]; }
+
+// ---------- Vignettes: [defense, main look-alike, vignette, why] ----------
+var RAW = [
+['denial','repress','After his doctor explains that his biopsy shows cancer, Mr K. says cheerfully that the lab must have mixed up the samples and refuses to book the oncology appointment.','He refuses to accept an external fact that is plainly in front of him. Repression keeps an inner wish or memory out of awareness; denial blocks out outside reality.'],
+['denial','ration','Nadine drinks a bottle of wine every night and has had two drink-driving warnings, but tells her therapist that she "barely drinks" and alcohol is not an issue.','She disowns the reality itself. Rationalization would accept the drinking and give good-sounding reasons for it ("wine is good for the heart").'],
+['distort','fantasy','A man with schizophrenia hears his name on the radio and becomes certain that a famous singer is sending him secret love messages through her songs.','External reality is reshaped to fit an inner wish, to the point of a delusion. In schizoid fantasy the person retreats into daydreams but knows they are not real.'],
+['distort','denial','After being dismissed from her job, a woman in a manic episode insists that she was in fact promoted to director, and arrives at the office to take over the CEO\'s room.','Reality isn\'t just refused; it is rebuilt into a grandiose version that meets her needs. Denial would simply refuse to accept the dismissal.'],
+['project','displace','Karim, who is attracted to a colleague but believes this is wrong in his marriage, keeps accusing his wife of flirting with other men.','His own unacceptable impulse is attributed to someone else. In displacement the feeling stays his own but is redirected to a safer target.'],
+['project','projid','A student who secretly feels hostile toward a lecturer complains that "that lecturer clearly hates me".','The hostile feeling is placed onto the lecturer. In projective identification the other person would also be pushed into actually feeling or acting it out.'],
+['projid','project','A patient repeatedly provokes and belittles a calm young therapist until the therapist, unusually, feels furious and contemptuous. The patient then says, "I knew you\'d turn against me like everyone else."','She projects her rage and also induces it in the therapist through her behaviour, then treats it as confirmed. In plain projection the other person isn\'t changed.'],
+['projid','passagg','A man who feels worthless constantly criticises his partner\'s competence until she starts to feel useless and inadequate herself.','His own feeling of inadequacy is lodged in her through their interaction, so she ends up experiencing it. Passive aggression is indirect hostility, not an induced state.'],
+['split','ideal','On Monday Lara tells her psychiatrist he is the only person who has ever understood her. On Wednesday, after he is 10 minutes late, she calls him a cold, uncaring fraud and says she always knew it.','She can\'t hold good and bad images of the same person together, so one disappointment flips him to entirely bad. Idealization alone would only exaggerate the positive.'],
+['split','projid','In one session, a patient describes her mother as "a saint who sacrificed everything"; two sessions later, as "a monster who ruined my life", and she denies ever having said anything good about her.','The same person is seen as all good, then all bad, with no mixed view possible. Projective identification would involve inducing feelings in someone else.'],
+['ideal','split','After one meeting, Hadi describes his new supervisor as "a genius, the best clinician in the country", and dismisses his previous supervisor, who trained him for two years, as "useless".','He exaggerates one person\'s qualities and runs down the other\'s, which props up his own self-esteem. In splitting, the same person swings between all good and all bad.'],
+['ideal','ration','Anxious about his operation, Elias tells everyone his surgeon is "the best in the world and never makes mistakes", and says being treated by him makes him feel special.','Exaggerated perfection is attributed to the surgeon to manage anxiety and borrow importance from him. Rationalization would justify a choice with plausible reasons.'],
+['actout','passagg','Whenever her therapist goes on holiday, Rima cuts herself, gets drunk and fights with strangers, though in sessions she says the breaks "don\'t bother me at all".','Feelings she can\'t put into words are discharged through impulsive action instead of being felt and talked about. Passive aggression is indirect, covert hostility.'],
+['actout','displace','A teenager who has just learned his parents are divorcing says nothing about it, but that night he steals a car and crashes it.','An overwhelming feeling is discharged in impulsive behaviour, bypassing awareness of the feeling. In displacement he would still feel the anger but aim it at a safer target.'],
+['passagg','actout','Asked by his boss to prepare a report he resents, Omar agrees warmly, then "forgets" to include the key figures and hands it in late.','Hostility is expressed indirectly through forgetting and delay while he outwardly complies. Acting out is direct, impulsive discharge.'],
+['passagg','undo','A patient who is angry that her therapist raised the fee keeps arriving 15 minutes late and says, "Sorry, it just keeps happening."','Anger toward the therapist comes out covertly through lateness, with surface compliance. Undoing is an act meant to cancel out an earlier thought or deed.'],
+['somat','repress','Whenever her husband criticises her, Mona develops a pounding headache and spends the evening in bed, though she says she isn\'t upset.','Emotional distress is turned into a bodily symptom, so she experiences pain instead of anger or hurt. Repression would keep the feeling out of awareness without producing a symptom.'],
+['somat','denial','A man grieving his father has complained for months of chest pain and fatigue. Repeated tests are normal, and he avoids talking about the death.','The pain of loss is felt through the body. He doesn\'t deny that his father died; the feeling has been channelled into physical complaints.'],
+['fantasy','distort','Paul, lonely and afraid of rejection, spends his evenings imagining long conversations and adventures with an imagined circle of friends, and turns down real invitations.','He retreats into an inner world to avoid the risk of real relationships, while knowing the fantasy isn\'t real. Distortion would change his beliefs about reality.'],
+['fantasy','dissoc','During arguments at home, 12-year-old Sara retreats into an elaborate daydream in which she is a celebrated explorer.','She escapes into fantasy to meet her needs and avoid conflict. In dissociation, awareness or identity is altered and the person feels detached or loses time.'],
+['regress','actout','After the birth of his baby sister, Adam, 5, who had been dry at night for a year, starts wetting the bed and asks to be fed from a bottle.','Under stress he returns to an earlier stage to regain comfort and attention. Acting out is impulsive discharge, not a return to earlier behaviour.'],
+['regress','passagg','A normally independent executive, admitted to hospital for minor surgery, becomes whiny, demands that nurses do everything for him and sulks when he has to wait.','Illness and dependence trigger a return to childlike ways of coping. Passive aggression would be covert hostility, not a return to dependence.'],
+['repress','suppr','Christine has no memory of a frightening childhood event that her siblings describe in detail, though she becomes inexplicably anxious near the house where it happened.','A painful memory is kept out of awareness unconsciously. Suppression is a conscious, deliberate choice to postpone attention to something.'],
+['repress','denial','A man with strong, unacknowledged anger toward his father describes their relationship as "fine", but often dreams that his father is injured.','An inner impulse is held out of consciousness and surfaces only in disguised form, such as dreams. Denial refuses an external reality.'],
+['displace','project','Criticised by her head of department, Hiba comes home and shouts at her children for leaving shoes in the hall.','The anger is still hers but is redirected from a dangerous target (her boss) to a safer one. In projection she would attribute her anger to someone else.'],
+['displace','project','A boy who is afraid of his strict father develops an intense fear of horses.','Fear of the father is shifted onto a less threatening object, as in Freud\'s case of Little Hans. In projection his own aggression would be attributed to someone else.'],
+['reactform','undo','Rawad, who has hostile feelings toward his younger brother, is extravagantly kind to him, praising him constantly and insisting he "adores" him.','An unacceptable impulse is turned into its opposite and expressed in an exaggerated way. Undoing is a single act meant to cancel a previous thought or deed.'],
+['reactform','sublim','A politician with sexual impulses he finds shameful campaigns fiercely against sexual content in films and books.','The forbidden wish is managed by adopting the opposite attitude with excessive force. Sublimation would channel the impulse into an outlet that still gratifies it.'],
+['intell','isol','Told she has breast cancer, a doctor asks detailed questions about receptor status and five-year survival statistics, shows no emotion and doesn\'t mention how she feels.','She uses technical detail and reasoning to keep the emotional impact at a distance. In isolation of affect the feeling is simply split off, without the flood of reasoning.'],
+['intell','ration','After his father\'s death, a philosophy student talks at length in therapy about theories of mortality and the meaning of grief across cultures.','Excessive abstract thinking keeps painful feelings away. Rationalization justifies a specific behaviour or outcome with acceptable-sounding reasons.'],
+['isol','dissoc','Zeina describes being assaulted in a flat, matter-of-fact voice, as if reading a shopping list, with no feeling attached.','The memory is fully available but its emotion has been split off. In dissociation, awareness, memory or identity itself is disrupted.'],
+['isol','suppr','A surgeon calmly recalls a patient dying on the table in precise detail, saying he "felt nothing in particular", then becomes irritable with his family that evening.','The facts are remembered but the feelings are cut off automatically. Suppression is a conscious decision to put something aside until later.'],
+['ration','intell','After failing to get into the master\'s programme she wanted, Lea says she\'s glad, because "the course wasn\'t that good anyway and the city is too expensive".','She gives plausible, self-serving reasons to make a disappointment acceptable ("sour grapes"). Intellectualization would use abstract theorising to avoid feeling.'],
+['ration','denial','A father who shouted at his child says, "Children need to learn discipline. It\'s for their own good."','Unacceptable behaviour is justified with reasonable-sounding motives. He doesn\'t deny shouting.'],
+['undo','reactform','After an angry thought that her mother might die, Dana feels she must say a prayer for her mother\'s health three times and touch the doorframe.','An act is performed to magically cancel out a forbidden thought, as is common in OCD. Reaction formation would be a lasting opposite attitude, such as excessive devotion.'],
+['undo','altru','After yelling at his wife, Tarek comes home the next day with flowers and an expensive gift but never mentions the argument.','The gift is meant to cancel out the earlier hostile act. Altruism serves others\' needs for their own sake rather than erasing one\'s own act.'],
+['dissoc','repress','During a car accident, Nour felt as if she were watching the scene from above, and afterwards she can\'t remember the minutes that followed.','Under overwhelming stress, consciousness, memory and sense of self are altered. Repression keeps a specific wish or memory out of awareness without this change in awareness.'],
+['dissoc','fantasy','When his father shouted and hit his mother, a young boy would "go somewhere else" in his mind, feeling numb and unreal until it was over.','Awareness and sense of self are disrupted to escape unbearable emotion. Schizoid fantasy is a retreat into imagined scenarios without altered consciousness.'],
+['sublim','displace','A young man with intense aggressive impulses becomes a dedicated boxing coach and channels them into disciplined training.','An unacceptable impulse is channelled into a socially valued activity that still gratifies it. Displacement only shifts a feeling to a safer target.'],
+['sublim','reactform','A woman fascinated by bodies and blood since childhood becomes a skilled surgeon.','An early curiosity is turned into a productive, admired outlet. Reaction formation would turn it into its opposite, such as disgust.'],
+['suppr','repress','The night before her exam, Mira receives worrying news about her mother\'s health. She decides to focus on revision and to call the doctor first thing after the exam.','She chooses to postpone attention to a worry while staying aware of it. Repression is unconscious.'],
+['suppr','isol','During a difficult session, a therapist notices her irritation with a patient, decides to set it aside for now and brings it to supervision later.','The feeling is noticed and deliberately put aside for a better time. In isolation of affect the feeling is split off automatically.'],
+['humor','denial','After being stuck on a broken-down bus for two hours on the way to her viva, Rita laughs with the examiners: "At least I\'ve had plenty of time to revise."','She acknowledges the frustration and makes it bearable by finding the funny side. Denial would refuse to acknowledge the problem at all.'],
+['humor','ration','A man with terminal cancer jokes with the nurses about his hospital food, while also making a will and saying goodbye to his friends.','Humor lets him face a painful reality openly while easing tension for himself and others. He isn\'t explaining the situation away.'],
+['altru','reactform','After losing her son to an overdose, Samira starts volunteering at a harm-reduction service and finds meaning in helping other families.','She deals with her pain by serving others\' needs and gains real satisfaction. Reaction formation would be an exaggerated opposite of an unacceptable impulse.'],
+['altru','sublim','A woman who recovered from an eating disorder becomes a peer-support worker, helping others through recovery.','Service to others meets her own needs as well. Sublimation channels a drive into an activity; altruism is specifically about serving others.'],
+['antic','intell','Before his father\'s heart surgery, Jad reads about the recovery period, imagines how he will feel if things go badly and arranges time off work to support him.','He realistically plans for and emotionally rehearses a future difficulty. Intellectualization would use the information to avoid feeling.'],
+['antic','suppr','A patient about to start chemotherapy talks with her therapist about how she expects to feel when her hair falls out, and buys a scarf in advance.','Realistic emotional preparation for a coming stress lowers its impact. Suppression postpones dealing with a present conflict.']
+];
+var ITEMS = RAW.map(function (r, i) { return { id: 'v' + i, d: r[0], alt: r[1], text: r[2], why: r[3] }; });
+
+// ---------- Storage ----------
+var KEY = 'defenses-trainer-v1';
+var BOX_DAYS = [0, 1, 3, 7, 16, 35, 90];
+var MASTERED_BOX = 4, SESSION_SIZE = 10, DAY = 864e5;
+function blank() { return { cards: {}, conf: { S: [0, 0], T: [0, 0], G: [0, 0] }, levels: [0, 0] }; }
+function load() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.cards) return s; } catch (e) {} return blank(); }
+var S = load(); S.conf = S.conf || blank().conf; S.levels = S.levels || [0, 0];
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function card(id) { return S.cards[id] || (S.cards[id] = { box: 0, due: 0, seen: 0, right: 0 }); }
+
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function $(id) { return document.getElementById(id); }
+
+// ---------- Tabs ----------
+var tabs = document.querySelectorAll('nav button');
+function show(name) {
+  tabs.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === name ? 'true' : 'false'); });
+  ['practice', 'learn', 'progress'].forEach(function (t) { $('tab-' + t).hidden = t !== name; });
+  if (name === 'practice' && !session) renderStart();
+  if (name === 'learn') renderLearn();
+  if (name === 'progress') renderProgress();
+}
+tabs.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.tab); }); });
+
+// ---------- Practice ----------
+var session = null;
+function dueItems() { var t = Date.now(); return ITEMS.filter(function (x) { var c = S.cards[x.id]; return c && c.seen && c.due <= t; }); }
+function newItems() { return ITEMS.filter(function (x) { return !(S.cards[x.id] && S.cards[x.id].seen); }); }
+function missedItems() { return ITEMS.filter(function (x) { var c = S.cards[x.id]; return c && c.lapsed; }); }
+function masteredCount() { return ITEMS.filter(function (x) { var c = S.cards[x.id]; return c && c.box >= MASTERED_BOX; }).length; }
+
+function renderStart() {
+  var due = dueItems().length, fresh = newItems().length, missed = missedItems().length, m = masteredCount();
+  $('tab-practice').innerHTML = '<div class="panel"><h2>Name the defense, then place it</h2>' +
+    '<p class="muted">Each vignette shows a defense mechanism at work. Say how sure you are, name the defense (one option is always its closest look-alike), then place it on Vaillant\'s ladder from psychotic to mature. Right answers come back after longer and longer gaps; misses come back soon.</p>' +
+    '<div class="bar"><i style="width:' + Math.round(100 * m / ITEMS.length) + '%"></i></div>' +
+    '<p class="small muted">' + m + ' of ' + ITEMS.length + ' vignettes mastered · ' + due + ' due for review · ' + fresh + ' new</p>' +
+    '<div class="row" style="margin-top:12px"><button class="primary" id="startBtn">' + (due + fresh ? 'Start a session' : 'Practise anyway') + '</button>' +
+    (missed ? '<button id="missedBtn">Drill my misses (' + missed + ')</button>' : '') + '</div></div>' +
+    '<div class="panel small muted">Keys: <b>S</b> sure, <b>T</b> think so, <b>G</b> guess · <b>1–4</b> choose · <b>Enter</b> next.</div>';
+  $('startBtn').onclick = function () { begin(false); };
+  if (missed) $('missedBtn').onclick = function () { begin(true); };
+}
+
+function begin(missedOnly) {
+  var q = missedOnly ? shuffle(missedItems()) : shuffle(dueItems()).concat(shuffle(newItems()));
+  if (!q.length) q = shuffle(ITEMS).sort(function (a, b) { return card(a.id).due - card(b.id).due; });
+  q = q.slice(0, SESSION_SIZE);
+  session = { queue: q, total: q.length, done: 0, right: 0, requeued: {} };
+  next();
+}
+
+function next() {
+  if (!session.queue.length) return finish();
+  var x = session.item = session.queue.shift();
+  session.stage = 'ask'; session.conf = null; session.choice = null; session.lvChoice = null;
+  var others = shuffle(DF_IDS.filter(function (d) { return d !== x.d && d !== x.alt; })).slice(0, 2);
+  session.opts = shuffle([x.d, x.alt].concat(others));
+  render();
+}
+
+function render() {
+  var x = session.item, st = session.stage, el = $('tab-practice');
+  var h = '<div class="panel"><div class="bar"><i style="width:' + Math.round(100 * session.done / session.total) + '%"></i></div>' +
+    '<p class="small muted">' + (session.done + 1) + ' of ' + session.total + '</p><p class="case">' + esc(x.text) + '</p>';
+  if (st === 'ask' || st === 'answered') {
+    h += '<div class="step">Step 1 · Which defense?</div>';
+    if (st === 'ask') {
+      h += '<div class="conf" role="group" aria-label="How sure are you?">' + ['S:Sure', 'T:Think so', 'G:Guess'].map(function (c) {
+        var k = c.split(':'); return '<button data-conf="' + k[0] + '" aria-pressed="' + (session.conf === k[0]) + '">' + k[1] + ' (' + k[0] + ')</button>';
+      }).join('') + '</div><p class="small muted conf-hint">' + (session.conf ? 'Now choose an answer.' : 'First say how sure you are, then choose.') + '</p>';
+    }
+    h += '<div class="opts">' + session.opts.map(function (d, i) {
+      var cls = st === 'answered' ? (d === x.d ? ' right' : (d === session.choice ? ' wrong' : '')) : '';
+      return '<button class="opt' + cls + '" data-i="' + i + '"' + (st === 'answered' ? ' disabled' : '') + '><kbd>' + (i + 1) + '</kbd><span>' + esc(nm(d)) + '</span></button>';
+    }).join('') + '</div>';
+    if (st === 'answered') {
+      var ok = session.choice === x.d;
+      h += '<div class="fb ' + (ok ? 'good' : 'bad') + '"><p><b>' + (ok ? 'Right: ' : 'Not quite. It\'s ') + esc(nm(x.d)) + '.</b></p><p>' + esc(x.why) + '</p>' +
+        '<p class="small"><b>' + esc(nm(x.d)) + ':</b> ' + esc(DF[x.d][2]) + '</p>' +
+        (!ok && session.choice !== x.alt ? '<p class="small muted"><b>' + esc(nm(session.choice)) + ':</b> ' + esc(DF[session.choice][2]) + '</p>' : '') +
+        '</div><button class="primary go-btn">Next: place it on the ladder (Enter)</button>';
+    }
+  } else {
+    h += '<p class="small muted">Defense: <b>' + esc(nm(x.d)) + '</b></p><div class="step">Step 2 · Which level is it on Vaillant\'s ladder?</div>';
+    h += '<div class="opts">' + LV_IDS.map(function (l, i) {
+      var cls = st === 'leveled' ? (l === DF[x.d][0] ? ' right' : (l === session.lvChoice ? ' wrong' : '')) : '';
+      return '<button class="opt' + cls + '" data-l="' + i + '"' + (st === 'leveled' ? ' disabled' : '') + '><kbd>' + (i + 1) + '</kbd><span>' + esc(LV[l][0]) + '</span></button>';
+    }).join('') + '</div>';
+    if (st === 'leveled') {
+      var lv = DF[x.d][0], lok = session.lvChoice === lv;
+      h += '<div class="fb ' + (lok ? 'good' : 'bad') + '"><p><b>' + (lok ? 'Right: ' : 'It\'s ') + esc(LV[lv][0]) + '.</b> ' + esc(LV[lv][1]) + '</p></div>' +
+        '<button class="primary go-btn">' + (session.queue.length ? 'Next vignette (Enter)' : 'See results (Enter)') + '</button>';
+    }
+  }
+  el.innerHTML = h + '</div>';
+  el.querySelectorAll('[data-conf]').forEach(function (b) { b.onclick = function () { setConf(b.dataset.conf); }; });
+  el.querySelectorAll('[data-i]').forEach(function (b) { b.onclick = function () { answer(+b.dataset.i); }; });
+  el.querySelectorAll('[data-l]').forEach(function (b) { b.onclick = function () { level(+b.dataset.l); }; });
+  var go = el.querySelector('.go-btn'); if (go) { go.onclick = advance; go.focus(); }
+}
+
+function setConf(c) { if (session.stage !== 'ask') return; session.conf = c; render(); }
+function advance() {
+  if (session.stage === 'answered') { session.stage = 'level'; render(); }
+  else if (session.stage === 'leveled') { session.done++; next(); }
+}
+
+function answer(i) {
+  if (session.stage !== 'ask') return;
+  if (!session.conf) { var h = $('tab-practice').querySelector('.conf-hint'); h.textContent = 'Say how sure you are first (S, T or G). It trains you to notice when you really know.'; h.style.color = 'var(--warn)'; return; }
+  var x = session.item, ok = session.opts[i] === x.d, c = card(x.id);
+  session.choice = session.opts[i]; c.seen++; S.conf[session.conf][1]++;
+  if (ok) {
+    c.right++; S.conf[session.conf][0]++; session.right++;
+    c.box = Math.min(BOX_DAYS.length - 1, c.box + (session.conf === 'G' ? 0 : 1));
+    c.due = Date.now() + BOX_DAYS[c.box] * DAY;
+    if (c.box >= 2) c.lapsed = false;
+  } else {
+    c.box = 0; c.lapsed = true; c.due = Date.now() + 10 * 60 * 1000;
+    if (!session.requeued[x.id]) { session.requeued[x.id] = 1; session.queue.splice(Math.min(4, session.queue.length), 0, x); session.total++; }
+  }
+  c.last = Date.now(); save();
+  session.stage = 'answered'; render();
+}
+
+function level(i) {
+  if (session.stage !== 'level') return;
+  session.lvChoice = LV_IDS[i];
+  S.levels[1]++; if (session.lvChoice === DF[session.item.d][0]) S.levels[0]++;
+  save(); session.stage = 'leveled'; render();
+}
+
+function finish() {
+  var s = session; session = null;
+  $('tab-practice').innerHTML = '<div class="panel"><h2>Session done</h2>' +
+    '<p>You named ' + s.right + ' of ' + s.done + ' defenses correctly (' + (s.done ? Math.round(100 * s.right / s.done) : 0) + '%).</p>' +
+    '<p class="small muted">' + calibrationLine() + '</p>' +
+    '<div class="row"><button class="primary" id="againBtn">Another session</button><button id="backBtn">Back</button></div></div>';
+  $('againBtn').onclick = function () { begin(false); };
+  $('backBtn').onclick = renderStart;
+}
+
+function calibrationLine() {
+  var c = S.conf, p = function (k) { return c[k][1] ? Math.round(100 * c[k][0] / c[k][1]) + '%' : '–'; };
+  return 'Calibration so far: when sure, ' + p('S') + ' right · when thinking so, ' + p('T') + ' · when guessing, ' + p('G') + '. Well calibrated means "sure" is near 100% and "guess" is much lower.';
+}
+
+document.addEventListener('keydown', function (e) {
+  if (!session || $('tab-practice').hidden) return;
+  var k = e.key.toUpperCase(), st = session.stage;
+  if (st === 'ask' && k.length === 1 && 'STG'.indexOf(k) >= 0) { setConf(k); e.preventDefault(); return; }
+  if (/^[1-4]$/.test(k)) {
+    if (st === 'ask') { answer(+k - 1); e.preventDefault(); }
+    else if (st === 'level') { level(+k - 1); e.preventDefault(); }
+    return;
+  }
+  if (e.key === 'Enter' && document.activeElement.tagName !== 'BUTTON') advance();
+});
+
+// ---------- Learn ----------
+function renderLearn() {
+  var h = '<div class="panel"><h2>The ladder of defenses</h2>' +
+    '<p class="muted small">Defenses are mostly unconscious ways the ego protects itself from anxiety, painful feelings and conflict between wishes, conscience and reality (Anna Freud). Vaillant ordered them from least to most adaptive. Everyone uses them; what matters clinically is which ones, how rigidly and at what cost.</p>';
+  LV_IDS.forEach(function (l) {
+    h += '<div class="lvl"><b>' + esc(LV[l][0]) + '</b><p>' + esc(LV[l][1]) + '</p></div>';
+    DF_IDS.filter(function (d) { return DF[d][0] === l; }).forEach(function (d) {
+      var ex = ITEMS.filter(function (x) { return x.d === d; })[0];
+      h += '<details><summary>' + esc(nm(d)) + '</summary><p>' + esc(DF[d][2]) + '</p>' +
+        (ex ? '<p class="small muted"><b>Example:</b> ' + esc(ex.text) + '</p><p class="small muted"><b>Don\'t confuse with ' + esc(nm(ex.alt).toLowerCase()) + ':</b> ' + esc(ex.why) + '</p>' : '') + '</details>';
+    });
+  });
+  h += '</div><div class="panel"><h2>Pairs that trip people up</h2><table class="small">' +
+    '<tr><td><b>Repression vs suppression</b></td><td>Unconscious vs a conscious choice to set aside for now.</td></tr>' +
+    '<tr><td><b>Denial vs repression</b></td><td>Denial refuses outside reality; repression hides an inner wish or memory.</td></tr>' +
+    '<tr><td><b>Projection vs displacement</b></td><td>Projection gives your feeling to someone else; displacement keeps it yours but aims it at a safer target.</td></tr>' +
+    '<tr><td><b>Projection vs projective identification</b></td><td>In projective identification the other person is made to feel or act it.</td></tr>' +
+    '<tr><td><b>Splitting vs idealization</b></td><td>Splitting flips the same person between all good and all bad.</td></tr>' +
+    '<tr><td><b>Intellectualization vs isolation</b></td><td>Both strip feeling; intellectualization adds a flood of abstract reasoning.</td></tr>' +
+    '<tr><td><b>Rationalization vs intellectualization</b></td><td>Rationalization justifies a specific act or outcome; intellectualization theorises to avoid feeling.</td></tr>' +
+    '<tr><td><b>Reaction formation vs undoing</b></td><td>A lasting opposite attitude vs a single act that cancels a thought or deed.</td></tr>' +
+    '<tr><td><b>Sublimation vs displacement</b></td><td>Sublimation finds a valued outlet that still gratifies the impulse.</td></tr>' +
+    '<tr><td><b>Acting out vs passive aggression</b></td><td>Direct impulsive action vs covert hostility behind compliance.</td></tr>' +
+    '</table></div>';
+  $('tab-learn').innerHTML = h;
+}
+
+// ---------- Progress ----------
+function renderProgress() {
+  var seen = 0, right = 0, t = Date.now(), due = 0, per = {};
+  LV_IDS.forEach(function (l) { per[l] = [0, 0]; });
+  ITEMS.forEach(function (x) {
+    var c = S.cards[x.id]; if (!c || !c.seen) return;
+    seen += c.seen; right += c.right; per[DF[x.d][0]][0] += c.right; per[DF[x.d][0]][1] += c.seen;
+    if (c.due <= t) due++;
+  });
+  var byDef = {};
+  ITEMS.forEach(function (x) { var c = S.cards[x.id]; if (c && c.seen) { byDef[x.d] = byDef[x.d] || [0, 0]; byDef[x.d][0] += c.right; byDef[x.d][1] += c.seen; } });
+  var weak = Object.keys(byDef).filter(function (d) { return byDef[d][0] < byDef[d][1]; }).sort(function (a, b) { return byDef[a][0] / byDef[a][1] - byDef[b][0] / byDef[b][1]; }).slice(0, 3);
+  $('tab-progress').innerHTML = '<div class="stats">' +
+    '<div class="stat"><b>' + masteredCount() + '/' + ITEMS.length + '</b><span>mastered</span></div>' +
+    '<div class="stat"><b>' + (seen ? Math.round(100 * right / seen) : 0) + '%</b><span>defenses named</span></div>' +
+    '<div class="stat"><b>' + (S.levels[1] ? Math.round(100 * S.levels[0] / S.levels[1]) : 0) + '%</b><span>levels placed</span></div>' +
+    '<div class="stat"><b>' + due + '</b><span>due for review</span></div></div>' +
+    '<div class="panel"><h2>By level</h2>' + (weak.length ? '<p class="small muted">Most missed: <b>' + weak.map(function (d) { return esc(nm(d)); }).join(', ') + '</b>. Read them again in Learn.</p>' : '') +
+    '<table><tr><th>Level</th><th>Defenses named</th></tr>' + LV_IDS.map(function (l) {
+      var p = per[l]; return '<tr><td>' + esc(LV[l][0]) + '</td><td>' + (p[1] ? p[0] + '/' + p[1] + ' (' + Math.round(100 * p[0] / p[1]) + '%)' : '<span class="muted">not yet</span>') + '</td></tr>';
+    }).join('') + '</table></div>' +
+    '<div class="panel small muted">' + calibrationLine() + '</div>' +
+    '<div class="panel"><button id="resetBtn">Reset progress</button></div>';
+  $('resetBtn').onclick = function () { if (confirm('Reset all progress in this app?')) { S = blank(); save(); session = null; renderProgress(); } };
+}
+
+renderStart();
+})();
+</script>
+<script src="../assets/shell.js"></script>
+</body>
+</html>

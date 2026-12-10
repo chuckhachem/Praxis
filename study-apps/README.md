@@ -8,6 +8,7 @@ All of Dodo's study apps, built with Claude, in one private repo. Each app is a 
 | Clinical Judgment Trainer | `clinical-judgment-trainer/` | What to say next, bedside pattern recognition and case simulations |
 | Psychiatric Drug Reference | `psychiatric-drug-reference/` | Psychopharmacology by drug class: dosing, pearls, warnings and a board-level quiz |
 | Cognitive Distortions Trainer | `cognitive-distortions-trainer/` | CBT practice: name the distortion in 48 automatic thoughts, choose the balanced reframe, keep thought records |
+| Defense Mechanisms Trainer | `defense-mechanisms-trainer/` | Name the defense in 48 vignettes and place it on Vaillant's ladder, from psychotic to mature |
 | DSM-5 Diagnosis Trainer | `dsm5-diagnosis-trainer/` | Differential diagnosis from 45 vignettes, a drill on durations and cut-offs, and a rules reference |
 | LU M1 Clinical Psychology | `lu-m1-clinical-psychology/` | The Lebanese University M1 Clinical Psychology courses as MCQ practice |
 | M1 Exam Question Bank | `m1-exam-question-bank/` | Spaced-repetition questions from the M1 course files, past exams, TFP, Clinical Interviewing and a statistics & SPSS course |
