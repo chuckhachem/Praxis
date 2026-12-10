@@ -199,6 +199,13 @@ function card(id) { return S.cards[id] || (S.cards[id] = { box: 0, due: 0, seen:
 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+// Two-click confirm: works where confirm() dialogs are blocked (e.g. inside Claude artifacts).
+function armed(btn, label) {
+  if (btn.dataset.armed) return true;
+  var t = btn.textContent; btn.dataset.armed = '1'; btn.textContent = label;
+  setTimeout(function () { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = t; } }, 4000);
+  return false;
+}
 function $(id) { return document.getElementById(id); }
 
 // ---------- Tabs ----------
@@ -444,7 +451,7 @@ function renderRecord() {
   };
   document.querySelectorAll('[data-del]').forEach(function (b) {
     b.onclick = function () {
-      if (!confirm('Delete this record?')) return;
+      if (!armed(b, 'Click again to delete')) return;
       S.records = S.records.filter(function (r) { return String(r.at) !== b.dataset.del; });
       save(); renderRecord();
     };
@@ -477,7 +484,7 @@ function renderProgress() {
     '<div class="panel small muted">' + calibrationLine() + '</div>' +
     '<div class="panel"><button id="resetBtn">Reset practice progress</button> <span class="small muted">Thought records are kept.</span></div>';
   $('resetBtn').onclick = function () {
-    if (!confirm('Reset all practice progress? Your thought records are kept.')) return;
+    if (!armed($('resetBtn'), 'Click again to reset practice progress')) return;
     S.cards = {}; S.conf = { S: [0, 0], T: [0, 0], G: [0, 0] }; S.reframes = [0, 0]; save(); renderProgress();
   };
 }

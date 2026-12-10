@@ -191,6 +191,13 @@ function card(id) { return S.cards[id] || (S.cards[id] = { box: 0, due: 0, seen:
 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+// Two-click confirm: works where confirm() dialogs are blocked (e.g. inside Claude artifacts).
+function armed(btn, label) {
+  if (btn.dataset.armed) return true;
+  var t = btn.textContent; btn.dataset.armed = '1'; btn.textContent = label;
+  setTimeout(function () { if (btn.isConnected) { delete btn.dataset.armed; btn.textContent = t; } }, 4000);
+  return false;
+}
 function $(id) { return document.getElementById(id); }
 
 // ---------- Tabs ----------
@@ -390,7 +397,7 @@ function renderProgress() {
     }).join('') + '</table></div>' +
     '<div class="panel small muted">' + calibrationLine() + '</div>' +
     '<div class="panel"><button id="resetBtn">Reset progress</button></div>';
-  $('resetBtn').onclick = function () { if (confirm('Reset all progress in this app?')) { S = blank(); save(); session = null; renderProgress(); } };
+  $('resetBtn').onclick = function () { if (armed($('resetBtn'), 'Click again to reset all progress')) { S = blank(); save(); session = null; renderProgress(); } };
 }
 
 renderStart();
