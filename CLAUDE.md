@@ -11,8 +11,8 @@ A psychiatry study app: board-style questions, spaced repetition, memory hooks, 
 
 ## Other folders
 
-- `study-apps/`, `dodo-apps/` and `CelestLUBANKM1/` are copies of separate repos, each with its own README. The Praxis app itself is only the top-level `index.html` and `data/`.
-- `study-apps/` is the main collection: every app is one self-contained `index.html`, and `study-apps/sw.js`, `study-apps/manifest.webmanifest` and `study-apps/assets/shell.js` give it offline use, install and the study home. `dodo-apps/` is an older duplicate of it.
+- `study-apps/` and `CelestLUBANKM1/` are copies of separate repos, each with its own README. The Praxis app itself is only the top-level `index.html` and `data/`.
+- `study-apps/` is the main collection: every app is one self-contained `index.html`, and `study-apps/sw.js`, `study-apps/manifest.webmanifest` and `study-apps/assets/shell.js` give it offline use, install and the study home.
 - `CelestLUBANKM1/` is source only: read `CelestLUBANKM1/AGENTS.md` before editing it. Its GitHub Actions workflow in `CelestLUBANKM1/.github/` does not run from a subfolder.
 
 ## Rules (Praxis app)

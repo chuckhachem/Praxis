@@ -17,5 +17,4 @@ Every study project now lives here, each in its own folder. The original repos a
 | Folder | What it is | Live page |
 |---|---|---|
 | `study-apps/` | All six study apps with a study home: day streak, offline use, install as an app, and progress backup. | https://chuckhachem.github.io/Praxis/study-apps/ |
-| `dodo-apps/` | An earlier copy of the same six apps (no study home). | https://chuckhachem.github.io/Praxis/dodo-apps/ |
 | `CelestLUBANKM1/` | Source of the M1 exam question bank: question files, app source and build tools. Its built app is `study-apps/m1-exam-question-bank/`. | — |
